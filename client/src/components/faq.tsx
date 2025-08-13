@@ -52,7 +52,7 @@ export function FAQ() {
               >
                 <span className="text-lg font-semibold text-nexus-text">{faq.question}</span>
                 <ChevronDown
-                  className={`w-6 h-6 transition-transform text-nexus-primary ${
+                  className={`w-6 h-6 transition-transform text-nexus-primary icon-3d ${
                     openFAQ === index ? "rotate-180" : ""
                   }`}
                 />

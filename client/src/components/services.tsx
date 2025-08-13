@@ -57,8 +57,8 @@ export function Services() {
             const IconComponent = service.icon;
             return (
               <div key={index} className="service-card neumorphism p-8 rounded-2xl">
-                <div className="w-16 h-16 neumorphism-inset rounded-xl flex items-center justify-center mb-6">
-                  <IconComponent className="w-8 h-8 text-nexus-primary" />
+                <div className="w-16 h-16 icon-container-3d rounded-xl flex items-center justify-center mb-6">
+                  <IconComponent className="w-8 h-8 text-nexus-primary icon-3d" />
                 </div>
                 <h3 className="text-xl font-semibold mb-4 text-nexus-text">{service.title}</h3>
                 <p className="text-nexus-text-light mb-6">{service.description}</p>

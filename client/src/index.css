@@ -246,4 +246,33 @@
   .animate-logo-float {
     animation: logoFloat 8s ease-in-out infinite;
   }
+
+  /* 3D Icon Effects */
+  .icon-3d {
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1)) 
+            drop-shadow(-1px -1px 2px rgba(255, 255, 255, 0.8));
+    transition: all 0.2s ease;
+  }
+
+  .icon-3d:hover {
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.15)) 
+            drop-shadow(-2px -2px 4px rgba(255, 255, 255, 0.9));
+    transform: translateY(-1px);
+  }
+
+  /* Icon containers with neumorphic background */
+  .icon-container-3d {
+    background: var(--nexus-surface);
+    box-shadow: 
+      4px 4px 8px var(--nexus-shadow),
+      -4px -4px 8px var(--nexus-highlight);
+    transition: all 0.2s ease;
+  }
+
+  .icon-container-3d:hover {
+    box-shadow: 
+      2px 2px 4px var(--nexus-shadow),
+      -2px -2px 4px var(--nexus-highlight);
+    transform: translateY(-1px);
+  }
 }
