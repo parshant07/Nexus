@@ -216,4 +216,34 @@
     background: rgba(var(--nexus-bg-rgb), 0.95);
     backdrop-filter: blur(2px);
   }
+
+  /* 3D Logo hover effects */
+  .logo-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+  }
+
+  .logo-3d:hover {
+    transform: rotateY(15deg) rotateX(5deg) scale(1.05);
+  }
+
+  /* Enhanced floating animation for logo */
+  @keyframes logoFloat {
+    0%, 100% { 
+      transform: translateY(0px) rotateY(0deg); 
+    }
+    25% { 
+      transform: translateY(-8px) rotateY(5deg); 
+    }
+    50% { 
+      transform: translateY(-12px) rotateY(0deg); 
+    }
+    75% { 
+      transform: translateY(-8px) rotateY(-5deg); 
+    }
+  }
+
+  .animate-logo-float {
+    animation: logoFloat 8s ease-in-out infinite;
+  }
 }

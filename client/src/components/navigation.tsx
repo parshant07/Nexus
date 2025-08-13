@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
+import { Logo, LogoText } from "./logo";
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -22,11 +23,9 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3">
-            <div className="w-8 h-8 neumorphism rounded-lg flex items-center justify-center">
-              <span className="text-nexus-primary font-bold text-sm">N</span>
-            </div>
-            <span className="text-xl font-semibold text-nexus-text">Nexus App Developers</span>
+          <Link href="/" className="flex items-center space-x-3 hover:scale-105 transition-transform duration-200">
+            <Logo size="md" />
+            <LogoText className="hidden sm:block" />
           </Link>
 
           {/* Desktop Navigation */}

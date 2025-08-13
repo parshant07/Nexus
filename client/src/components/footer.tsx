@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { Logo, LogoText } from "./logo";
 
 export function Footer() {
   return (
@@ -8,10 +9,8 @@ export function Footer() {
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-8 h-8 neumorphism rounded-lg flex items-center justify-center">
-                <span className="text-nexus-primary font-bold text-sm">N</span>
-              </div>
-              <span className="text-xl font-semibold text-nexus-text">Nexus App Developers</span>
+              <Logo size="sm" />
+              <LogoText />
             </div>
             <p className="text-nexus-text-light mb-4">
               Transforming ideas into intelligent digital solutions with AI-native development and cutting-edge technology.

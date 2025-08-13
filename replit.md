@@ -2,7 +2,7 @@
 
 ## Overview
 
-Nexus App Developers is a modern, AI-focused software development company portfolio website built as a full-stack web application. The site showcases the company's services, expertise, and client testimonials while providing a contact form for potential clients. The application features a sleek, dark-themed design with smooth animations and modern UI components, emphasizing the company's specialization in AI-native solutions and digital transformation services.
+Nexus App Developers is a modern, AI-focused software development company portfolio website built as a full-stack web application. The site showcases the company's services, expertise, and client testimonials while providing a contact form for potential clients. The application features a sophisticated neumorphism design with a parallax scrolling background, 3D logo animations, and modern UI components, emphasizing the company's specialization in AI-native solutions and digital transformation services.
 
 ## User Preferences
 
@@ -49,9 +49,12 @@ Preferred communication style: Simple, everyday language.
 - **Development Tools**: Replit-specific plugins for development environment integration
 
 ### Design System
-- **Color Palette**: Custom "Nexus" theme with cyan accents, dark backgrounds, and glass morphism effects
+- **Design Style**: Neumorphism (soft UI) design with light theme and subtle embossed effects
+- **Color Palette**: Custom "Nexus" theme with cyan primary colors, light backgrounds, and soft shadows
 - **Typography**: Modern font stack with Inter as primary, Fira Code for monospace
-- **Component Variants**: Comprehensive button, card, and form component variants
+- **Component Variants**: Comprehensive neumorphic button, card, and form component variants with inset/outset shadows
+- **3D Logo**: Custom SVG logo with 3D effects, gradients, and floating animations
+- **Parallax Background**: Single background image that moves with user scroll for enhanced visual experience
 - **Responsive Design**: Mobile-first approach with breakpoint-based layouts
 - **Accessibility**: ARIA compliance through Radix UI primitives
 
