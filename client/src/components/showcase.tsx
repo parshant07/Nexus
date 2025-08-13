@@ -24,13 +24,13 @@ export function Showcase() {
   ];
 
   return (
-    <section id="showcase" className="py-20 bg-nexus-surface">
+    <section id="showcase" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-nexus-text">
-            Our <span className="gradient-text">Portfolio</span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">
+            Our <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Portfolio</span>
           </h2>
-          <p className="text-lg text-nexus-text-light max-w-3xl mx-auto">
+          <p className="text-lg text-gray-200 max-w-3xl mx-auto">
             Discover how we've helped businesses transform their digital presence with innovative solutions and cutting-edge technology.
           </p>
         </div>

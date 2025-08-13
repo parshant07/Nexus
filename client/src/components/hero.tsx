@@ -1,10 +1,6 @@
 export function Hero() {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-      {/* Background Elements */}
-      <div className="absolute inset-0 bg-gradient-to-br from-nexus-bg via-nexus-surface to-nexus-bg"></div>
-      <div className="absolute top-20 left-10 w-72 h-72 bg-nexus-primary opacity-20 rounded-full blur-3xl animate-float"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-nexus-primary-light opacity-15 rounded-full blur-3xl animate-float animation-delay-3000"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <div className="animate-fade-in">
