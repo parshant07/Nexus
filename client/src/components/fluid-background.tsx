@@ -32,7 +32,7 @@ export function FluidBackground() {
       const particleCount = Math.min(120, Math.floor((canvas.width * canvas.height) / 12000));
       
       for (let i = 0; i < particleCount; i++) {
-        const colors = ['#7c3aed', '#8b5cf6', '#a855f7', '#6d28d9', '#5b21b6'];
+        const colors = ['#9ca3af', '#6b7280', '#d1d5db', '#e5e7eb', '#374151'];
         particlesRef.current.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
@@ -48,21 +48,21 @@ export function FluidBackground() {
     const drawGradientWaves = (time: number) => {
       // Create multiple gradient layers for more complex effects
       const gradient1 = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 0, canvas.width/2, canvas.height/2, Math.max(canvas.width, canvas.height));
-      gradient1.addColorStop(0, 'rgba(124, 58, 237, 0.3)');
-      gradient1.addColorStop(0.4, 'rgba(139, 92, 246, 0.15)');
-      gradient1.addColorStop(0.8, 'rgba(109, 40, 217, 0.2)');
-      gradient1.addColorStop(1, 'rgba(124, 58, 237, 0.1)');
+      gradient1.addColorStop(0, 'rgba(156, 163, 175, 0.3)');
+      gradient1.addColorStop(0.4, 'rgba(209, 213, 219, 0.15)');
+      gradient1.addColorStop(0.8, 'rgba(107, 114, 128, 0.2)');
+      gradient1.addColorStop(1, 'rgba(156, 163, 175, 0.1)');
 
       const gradient2 = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      gradient2.addColorStop(0, 'rgba(109, 40, 217, 0.2)');
-      gradient2.addColorStop(0.3, 'rgba(124, 58, 237, 0.12)');
-      gradient2.addColorStop(0.7, 'rgba(139, 92, 246, 0.18)');
-      gradient2.addColorStop(1, 'rgba(109, 40, 217, 0.15)');
+      gradient2.addColorStop(0, 'rgba(107, 114, 128, 0.2)');
+      gradient2.addColorStop(0.3, 'rgba(156, 163, 175, 0.12)');
+      gradient2.addColorStop(0.7, 'rgba(209, 213, 219, 0.18)');
+      gradient2.addColorStop(1, 'rgba(107, 114, 128, 0.15)');
 
       const gradient3 = ctx.createLinearGradient(canvas.width, 0, 0, canvas.height);
-      gradient3.addColorStop(0, 'rgba(139, 92, 246, 0.2)');
-      gradient3.addColorStop(0.5, 'rgba(124, 58, 237, 0.08)');
-      gradient3.addColorStop(1, 'rgba(109, 40, 217, 0.15)');
+      gradient3.addColorStop(0, 'rgba(209, 213, 219, 0.2)');
+      gradient3.addColorStop(0.5, 'rgba(156, 163, 175, 0.08)');
+      gradient3.addColorStop(1, 'rgba(107, 114, 128, 0.15)');
 
       // First flowing wave layer
       ctx.fillStyle = gradient1;
@@ -186,7 +186,7 @@ export function FluidBackground() {
             const opacity = (1 - distance / maxDistance) * 0.3;
             ctx.save();
             ctx.globalAlpha = opacity;
-            ctx.strokeStyle = '#7c3aed';
+            ctx.strokeStyle = '#9ca3af';
             ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
