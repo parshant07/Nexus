@@ -41,13 +41,13 @@ export function Services() {
   ];
 
   return (
-    <section id="services" className="py-20">
+    <section id="services" className="py-20 bg-nexus-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">
-            Our <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Services</span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-nexus-text">
+            Our <span className="gradient-text">Services</span>
           </h2>
-          <p className="text-lg text-gray-200 max-w-3xl mx-auto">
+          <p className="text-lg text-nexus-text-light max-w-3xl mx-auto">
             We offer comprehensive software development services powered by AI and modern technologies to help your business thrive in the digital age.
           </p>
         </div>
@@ -56,13 +56,13 @@ export function Services() {
           {services.map((service, index) => {
             const IconComponent = service.icon;
             return (
-              <div key={index} className="service-card glass-effect p-8 rounded-2xl hover:bg-white/20 transition-all duration-300">
-                <div className="w-16 h-16 bg-cyan-500/20 rounded-xl flex items-center justify-center mb-6">
-                  <IconComponent className="w-8 h-8 text-cyan-400" />
+              <div key={index} className="service-card neumorphism p-8 rounded-2xl">
+                <div className="w-16 h-16 neumorphism-inset rounded-xl flex items-center justify-center mb-6">
+                  <IconComponent className="w-8 h-8 text-nexus-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4 text-white">{service.title}</h3>
-                <p className="text-gray-200 mb-6">{service.description}</p>
-                <ul className="text-sm text-gray-300 space-y-2">
+                <h3 className="text-xl font-semibold mb-4 text-nexus-text">{service.title}</h3>
+                <p className="text-nexus-text-light mb-6">{service.description}</p>
+                <ul className="text-sm text-nexus-text-light space-y-2">
                   {service.features.map((feature, featureIndex) => (
                     <li key={featureIndex}>• {feature}</li>
                   ))}

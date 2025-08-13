@@ -97,29 +97,55 @@
   }
 
   body {
-    @apply font-sans antialiased text-foreground;
-    background: #000;
-    min-height: 100vh;
+    @apply font-sans antialiased bg-background text-foreground;
   }
   
   html {
-    background: #000;
     scroll-behavior: smooth;
-    height: 100%;
-    overflow-x: hidden;
   }
 }
 
 @layer utilities {
-  .glass-effect {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+  .neumorphism {
+    background: var(--nexus-surface);
+    box-shadow: 
+      8px 8px 16px var(--nexus-shadow),
+      -8px -8px 16px var(--nexus-highlight);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .glass-effect:hover {
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(15px);
+  .neumorphism-inset {
+    background: var(--nexus-surface);
+    box-shadow: 
+      inset 4px 4px 8px var(--nexus-shadow),
+      inset -4px -4px 8px var(--nexus-highlight);
+  }
+
+  .neumorphism-pressed {
+    background: var(--nexus-surface);
+    box-shadow: 
+      inset 6px 6px 12px var(--nexus-shadow),
+      inset -6px -6px 12px var(--nexus-highlight);
+  }
+
+  .neumorphism-button {
+    background: var(--nexus-surface);
+    box-shadow: 
+      6px 6px 12px var(--nexus-shadow),
+      -6px -6px 12px var(--nexus-highlight);
+    transition: all 0.2s ease;
+  }
+
+  .neumorphism-button:hover {
+    box-shadow: 
+      4px 4px 8px var(--nexus-shadow),
+      -4px -4px 8px var(--nexus-highlight);
+  }
+
+  .neumorphism-button:active {
+    box-shadow: 
+      inset 3px 3px 6px var(--nexus-shadow),
+      inset -3px -3px 6px var(--nexus-highlight);
   }
 
   .gradient-text {
@@ -147,19 +173,6 @@
   .animate-slide-up {
     animation: slideUp 0.8s ease-out;
   }
-  
-  @keyframes pulse {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 0.5; }
-  }
-  
-  @keyframes float3d {
-    0%, 100% { transform: translateZ(0px) rotateX(0deg) rotateY(0deg); }
-    33% { transform: translateZ(20px) rotateX(2deg) rotateY(1deg); }
-    66% { transform: translateZ(-10px) rotateX(-1deg) rotateY(-2deg); }
-  }
-  
-
 
   .animate-float {
     animation: float 6s ease-in-out infinite;

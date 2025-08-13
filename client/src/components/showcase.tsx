@@ -24,20 +24,20 @@ export function Showcase() {
   ];
 
   return (
-    <section id="showcase" className="py-20">
+    <section id="showcase" className="py-20 bg-nexus-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">
-            Our <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Portfolio</span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-nexus-text">
+            Our <span className="gradient-text">Portfolio</span>
           </h2>
-          <p className="text-lg text-gray-200 max-w-3xl mx-auto">
+          <p className="text-lg text-nexus-text-light max-w-3xl mx-auto">
             Discover how we've helped businesses transform their digital presence with innovative solutions and cutting-edge technology.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
           {projects.map((project, index) => (
-            <div key={index} className="glass-effect border border-white/20 rounded-2xl overflow-hidden">
+            <div key={index} className="neumorphism rounded-2xl overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
@@ -50,7 +50,7 @@ export function Showcase() {
                   {project.technologies.map((tech, techIndex) => (
                     <span
                       key={techIndex}
-                      className="glass-effect border border-cyan-400/30 text-cyan-400 px-3 py-1 rounded-lg text-sm"
+                      className="neumorphism-inset text-nexus-primary px-3 py-1 rounded-lg text-sm"
                     >
                       {tech}
                     </span>
@@ -73,7 +73,7 @@ export function Showcase() {
         {/* Project Statistics */}
         <div className="grid md:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
-            <div key={index} className="text-center glass-effect border border-white/20 p-6 rounded-xl">
+            <div key={index} className="text-center neumorphism p-6 rounded-xl">
               <div className="text-3xl font-bold text-nexus-primary mb-2">{stat.value}</div>
               <div className="text-sm text-nexus-text-light">{stat.label}</div>
             </div>
