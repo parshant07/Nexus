@@ -2,127 +2,76 @@ import { useEffect, useState } from "react";
 
 export function ParallaxBackground() {
   const [scrollY, setScrollY] = useState(0);
-  const [time, setTime] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrollY(window.scrollY);
     };
 
-    const animationTimer = setInterval(() => {
-      setTime(prev => prev + 0.1);
-    }, 50);
-
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      clearInterval(animationTimer);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Calculate 3D transformations based on scroll
-  const rotateX = scrollY * 0.05;
-  const rotateY = scrollY * 0.02;
-  const translateZ = Math.sin(scrollY * 0.001) * 50;
 
   return (
     <>
-      {/* AI Animated 3D Background */}
+      {/* Primary Background Layer */}
       <div 
         className="fixed inset-0 w-full h-full z-0 overflow-hidden"
         style={{
-          perspective: "2000px",
-          perspectiveOrigin: "center center",
-          minHeight: "100vh",
-          height: "100%",
+          background: `
+            linear-gradient(135deg, 
+              rgba(0, 0, 0, 0.9) 0%, 
+              rgba(15, 23, 42, 0.8) 50%, 
+              rgba(0, 0, 0, 0.95) 100%
+            )
+          `,
         }}
       >
-        {/* Main AI Animation Layer */}
+        {/* Moving Gradient Layer */}
         <div
-          className="absolute inset-0 w-full h-full ai-neural-network"
+          className="absolute inset-0 w-full h-full"
           style={{
-            transform: `
-              translateY(${scrollY * 0.3}px) 
-              translateZ(${translateZ}px)
-              rotateX(${rotateX}deg) 
-              rotateY(${rotateY}deg)
-              scale(1.1)
-            `,
-            transformStyle: "preserve-3d",
-            willChange: "transform",
-            minHeight: "120vh",
             background: `
-              radial-gradient(circle at ${20 + Math.sin(time) * 30}% ${30 + Math.cos(time) * 40}%, 
-                rgba(0, 255, 255, 0.6) 0%, transparent 60%),
-              radial-gradient(circle at ${70 + Math.cos(time * 0.7) * 25}% ${60 + Math.sin(time * 0.8) * 35}%, 
-                rgba(147, 51, 234, 0.4) 0%, transparent 70%),
-              radial-gradient(circle at ${40 + Math.sin(time * 1.2) * 20}% ${80 + Math.cos(time * 0.9) * 30}%, 
-                rgba(59, 130, 246, 0.5) 0%, transparent 65%),
-              linear-gradient(45deg, 
-                rgba(0, 0, 0, 0.7) 0%, 
-                rgba(15, 23, 42, 0.6) 50%, 
-                rgba(0, 0, 0, 0.8) 100%)
+              radial-gradient(circle at 30% 20%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(147, 51, 234, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 20% 70%, rgba(59, 130, 246, 0.1) 0%, transparent 50%)
             `,
+            transform: `translateY(${scrollY * 0.5}px)`,
+            willChange: "transform",
           }}
         />
         
-        {/* AI Circuit Pattern Layer */}
+        {/* Floating Particles */}
         <div
-          className="absolute inset-0 w-full h-full ai-circuit-pattern"
+          className="absolute inset-0 w-full h-full"
           style={{
-            transform: `
-              translateY(${scrollY * 0.15}px) 
-              translateZ(${translateZ * 0.3}px)
-              rotateX(${-rotateX * 0.3}deg) 
-              rotateY(${-rotateY * 0.3}deg)
+            backgroundImage: `
+              radial-gradient(circle, rgba(0, 255, 255, 0.6) 1px, transparent 1px),
+              radial-gradient(circle, rgba(147, 51, 234, 0.4) 1px, transparent 1px),
+              radial-gradient(circle, rgba(59, 130, 246, 0.5) 1px, transparent 1px)
             `,
-            transformStyle: "preserve-3d",
-            willChange: "transform",
+            backgroundSize: "100px 100px, 150px 150px, 200px 200px",
+            backgroundPosition: `0 ${scrollY * -0.3}px, 50px ${scrollY * -0.2}px, 25px ${scrollY * -0.4}px`,
+            willChange: "background-position",
             opacity: 0.7,
           }}
         />
         
-        {/* Floating AI Particles */}
+        {/* Grid Pattern */}
         <div
-          className="absolute inset-0 w-full h-full ai-particles"
+          className="absolute inset-0 w-full h-full"
           style={{
-            transform: `
-              translateY(${scrollY * 0.1}px) 
-              translateZ(${translateZ * 0.7}px)
-              rotateX(${rotateX * 0.2}deg) 
-              rotateY(${rotateY * 0.5}deg)
+            backgroundImage: `
+              linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px)
             `,
-            transformStyle: "preserve-3d",
-            willChange: "transform",
-            opacity: 0.8,
-          }}
-        />
-        
-        {/* Neural Network Grid */}
-        <div
-          className="absolute inset-0 w-full h-full ai-neural-grid"
-          style={{
-            transform: `
-              translateY(${scrollY * 0.2}px) 
-              translateZ(${translateZ * 0.4}px)
-              rotateX(${-rotateX * 0.4}deg) 
-              rotateY(${rotateY * 0.3}deg)
-            `,
-            transformStyle: "preserve-3d",
-            willChange: "transform",
-            opacity: 0.6,
+            backgroundSize: "50px 50px",
+            backgroundPosition: `0 ${scrollY * -0.1}px`,
+            willChange: "background-position",
+            opacity: 0.3,
           }}
         />
       </div>
-      
-      {/* Dynamic Light Rays */}
-      <div 
-        className="fixed inset-0 w-full h-full z-0 pointer-events-none ai-light-rays"
-        style={{
-          opacity: 0.8,
-          transform: `rotate(${time * 2}deg)`,
-        }}
-      />
     </>
   );
 }
