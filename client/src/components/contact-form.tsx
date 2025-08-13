@@ -58,7 +58,7 @@ export function ContactForm() {
   };
 
   return (
-    <div className="neumorphism p-8 rounded-2xl">
+    <div className="glass-effect border border-white/20 p-8 rounded-2xl">
       <h3 className="text-2xl font-semibold mb-6 text-nexus-text">Get In Touch</h3>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <div className="grid md:grid-cols-2 gap-6">
@@ -67,7 +67,7 @@ export function ContactForm() {
             <Input
               id="firstName"
               {...form.register("firstName")}
-              className="neumorphism-inset bg-nexus-surface border-none focus:border-nexus-primary text-nexus-text"
+              className="glass-effect border border-white/20 bg-black/20 focus:border-cyan-400 text-white"
             />
             {form.formState.errors.firstName && (
               <p className="text-nexus-error text-sm mt-1">{form.formState.errors.firstName.message}</p>
@@ -78,7 +78,7 @@ export function ContactForm() {
             <Input
               id="lastName"
               {...form.register("lastName")}
-              className="neumorphism-inset bg-nexus-surface border-none focus:border-nexus-primary text-nexus-text"
+              className="glass-effect border border-white/20 bg-black/20 focus:border-cyan-400 text-white"
             />
             {form.formState.errors.lastName && (
               <p className="text-nexus-error text-sm mt-1">{form.formState.errors.lastName.message}</p>
@@ -92,7 +92,7 @@ export function ContactForm() {
             id="email"
             type="email"
             {...form.register("email")}
-            className="neumorphism-inset bg-nexus-surface border-none focus:border-nexus-primary text-nexus-text"
+            className="glass-effect border border-white/20 bg-black/20 focus:border-cyan-400 text-white"
           />
           {form.formState.errors.email && (
             <p className="text-nexus-error text-sm mt-1">{form.formState.errors.email.message}</p>
@@ -104,17 +104,17 @@ export function ContactForm() {
           <Input
             id="company"
             {...form.register("company")}
-            className="neumorphism-inset bg-nexus-surface border-none focus:border-nexus-primary text-nexus-text"
+            className="glass-effect border border-white/20 bg-black/20 focus:border-cyan-400 text-white"
           />
         </div>
 
         <div>
           <Label htmlFor="service" className="text-nexus-text">Service Required</Label>
           <Select onValueChange={(value) => form.setValue("service", value)}>
-            <SelectTrigger className="neumorphism-inset bg-nexus-surface border-none focus:border-nexus-primary text-nexus-text">
+            <SelectTrigger className="glass-effect border border-white/20 bg-black/20 focus:border-cyan-400 text-white">
               <SelectValue placeholder="Select a service" />
             </SelectTrigger>
-            <SelectContent className="neumorphism bg-nexus-surface border-none">
+            <SelectContent className="glass-effect border border-white/20 bg-black/90">
               <SelectItem value="ai-development">AI Development</SelectItem>
               <SelectItem value="mobile-app">Mobile App Development</SelectItem>
               <SelectItem value="web-development">Web Development</SelectItem>
@@ -132,10 +132,10 @@ export function ContactForm() {
         <div>
           <Label htmlFor="budget" className="text-nexus-text">Project Budget</Label>
           <Select onValueChange={(value) => form.setValue("budget", value)}>
-            <SelectTrigger className="neumorphism-inset bg-nexus-surface border-none focus:border-nexus-primary text-nexus-text">
+            <SelectTrigger className="glass-effect border border-white/20 bg-black/20 focus:border-cyan-400 text-white">
               <SelectValue placeholder="Select budget range" />
             </SelectTrigger>
-            <SelectContent className="neumorphism bg-nexus-surface border-none">
+            <SelectContent className="glass-effect border border-white/20 bg-black/90">
               <SelectItem value="10k-25k">$10,000 - $25,000</SelectItem>
               <SelectItem value="25k-50k">$25,000 - $50,000</SelectItem>
               <SelectItem value="50k-100k">$50,000 - $100,000</SelectItem>
@@ -151,7 +151,7 @@ export function ContactForm() {
             rows={5}
             {...form.register("message")}
             placeholder="Tell us about your project..."
-            className="neumorphism-inset bg-nexus-surface border-none focus:border-nexus-primary resize-none text-nexus-text"
+            className="glass-effect border border-white/20 bg-black/20 focus:border-cyan-400 resize-none text-white"
           />
           {form.formState.errors.message && (
             <p className="text-nexus-error text-sm mt-1">{form.formState.errors.message.message}</p>
@@ -161,7 +161,7 @@ export function ContactForm() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full neumorphism-button text-nexus-primary py-4 font-semibold"
+          className="w-full glass-effect border border-cyan-400/30 text-cyan-400 py-4 font-semibold hover:bg-cyan-400/10 transition-colors"
         >
           {isSubmitting ? "Sending..." : "Send Message"}
         </Button>

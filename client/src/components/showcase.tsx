@@ -37,7 +37,7 @@ export function Showcase() {
 
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
           {projects.map((project, index) => (
-            <div key={index} className="neumorphism rounded-2xl overflow-hidden">
+            <div key={index} className="glass-effect border border-white/20 rounded-2xl overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
@@ -50,7 +50,7 @@ export function Showcase() {
                   {project.technologies.map((tech, techIndex) => (
                     <span
                       key={techIndex}
-                      className="neumorphism-inset text-nexus-primary px-3 py-1 rounded-lg text-sm"
+                      className="glass-effect border border-cyan-400/30 text-cyan-400 px-3 py-1 rounded-lg text-sm"
                     >
                       {tech}
                     </span>
@@ -73,7 +73,7 @@ export function Showcase() {
         {/* Project Statistics */}
         <div className="grid md:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
-            <div key={index} className="text-center neumorphism p-6 rounded-xl">
+            <div key={index} className="text-center glass-effect border border-white/20 p-6 rounded-xl">
               <div className="text-3xl font-bold text-nexus-primary mb-2">{stat.value}</div>
               <div className="text-sm text-nexus-text-light">{stat.label}</div>
             </div>
