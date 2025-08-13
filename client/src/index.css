@@ -158,6 +158,11 @@
     33% { transform: translateZ(20px) rotateX(2deg) rotateY(1deg); }
     66% { transform: translateZ(-10px) rotateX(-1deg) rotateY(-2deg); }
   }
+  
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
 
   .animate-float {
     animation: float 6s ease-in-out infinite;
