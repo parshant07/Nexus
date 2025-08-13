@@ -1,36 +1,36 @@
 export function About() {
   return (
-    <section id="about" className="py-20 bg-nexus-surface">
+    <section id="about" className="py-20 bg-black/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-nexus-text">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">
               Transforming Ideas Into
-              <span className="gradient-text"> Intelligent Solutions</span>
+              <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent"> Intelligent Solutions</span>
             </h2>
-            <p className="text-lg text-nexus-text-light mb-6 leading-relaxed">
+            <p className="text-lg text-gray-200 mb-6 leading-relaxed">
               Nexus App Developers is a forward-thinking software development company that specializes in creating AI-native applications and digital solutions. With our team of expert developers, designers, and AI specialists, we help businesses leverage cutting-edge technology to stay ahead of the competition.
             </p>
-            <p className="text-lg text-nexus-text-light mb-8 leading-relaxed">
+            <p className="text-lg text-gray-200 mb-8 leading-relaxed">
               Our approach combines technical excellence with creative innovation, ensuring that every project we deliver not only meets but exceeds our clients' expectations. We pride ourselves on our ability to transform complex business requirements into elegant, user-friendly solutions.
             </p>
 
             <div className="grid grid-cols-2 gap-6">
-              <div className="neumorphism p-4 rounded-xl">
-                <div className="text-2xl font-bold text-nexus-primary mb-2">AI-First</div>
-                <div className="text-sm text-nexus-text-light">Development Approach</div>
+              <div className="glass-effect p-4 rounded-xl">
+                <div className="text-2xl font-bold text-cyan-400 mb-2">AI-First</div>
+                <div className="text-sm text-gray-300">Development Approach</div>
               </div>
-              <div className="neumorphism p-4 rounded-xl">
-                <div className="text-2xl font-bold text-nexus-primary mb-2">99%</div>
-                <div className="text-sm text-nexus-text-light">Client Satisfaction</div>
+              <div className="glass-effect p-4 rounded-xl">
+                <div className="text-2xl font-bold text-cyan-400 mb-2">99%</div>
+                <div className="text-sm text-gray-300">Client Satisfaction</div>
               </div>
-              <div className="neumorphism p-4 rounded-xl">
-                <div className="text-2xl font-bold text-nexus-primary mb-2">24/7</div>
-                <div className="text-sm text-nexus-text-light">Support Available</div>
+              <div className="glass-effect p-4 rounded-xl">
+                <div className="text-2xl font-bold text-cyan-400 mb-2">24/7</div>
+                <div className="text-sm text-gray-300">Support Available</div>
               </div>
-              <div className="neumorphism p-4 rounded-xl">
-                <div className="text-2xl font-bold text-nexus-primary mb-2">Agile</div>
-                <div className="text-sm text-nexus-text-light">Methodology</div>
+              <div className="glass-effect p-4 rounded-xl">
+                <div className="text-2xl font-bold text-cyan-400 mb-2">Agile</div>
+                <div className="text-sm text-gray-300">Methodology</div>
               </div>
             </div>
           </div>
@@ -39,11 +39,11 @@ export function About() {
             <img
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600"
               alt="Professional software development team"
-              className="rounded-2xl w-full neumorphism"
+              className="rounded-2xl w-full"
             />
-            <div className="absolute -bottom-6 -left-6 neumorphism p-6 rounded-xl">
-              <div className="text-sm text-nexus-text-light">Innovation Score</div>
-              <div className="text-2xl font-bold text-nexus-primary">9.8/10</div>
+            <div className="absolute -bottom-6 -left-6 glass-effect p-6 rounded-xl">
+              <div className="text-sm text-gray-300">Innovation Score</div>
+              <div className="text-2xl font-bold text-cyan-400">9.8/10</div>
             </div>
           </div>
         </div>

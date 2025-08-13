@@ -106,46 +106,15 @@
 }
 
 @layer utilities {
-  .neumorphism {
-    background: var(--nexus-surface);
-    box-shadow: 
-      8px 8px 16px var(--nexus-shadow),
-      -8px -8px 16px var(--nexus-highlight);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
   }
 
-  .neumorphism-inset {
-    background: var(--nexus-surface);
-    box-shadow: 
-      inset 4px 4px 8px var(--nexus-shadow),
-      inset -4px -4px 8px var(--nexus-highlight);
-  }
-
-  .neumorphism-pressed {
-    background: var(--nexus-surface);
-    box-shadow: 
-      inset 6px 6px 12px var(--nexus-shadow),
-      inset -6px -6px 12px var(--nexus-highlight);
-  }
-
-  .neumorphism-button {
-    background: var(--nexus-surface);
-    box-shadow: 
-      6px 6px 12px var(--nexus-shadow),
-      -6px -6px 12px var(--nexus-highlight);
-    transition: all 0.2s ease;
-  }
-
-  .neumorphism-button:hover {
-    box-shadow: 
-      4px 4px 8px var(--nexus-shadow),
-      -4px -4px 8px var(--nexus-highlight);
-  }
-
-  .neumorphism-button:active {
-    box-shadow: 
-      inset 3px 3px 6px var(--nexus-shadow),
-      inset -3px -3px 6px var(--nexus-highlight);
+  .glass-effect:hover {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
   }
 
   .gradient-text {
