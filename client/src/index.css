@@ -164,6 +164,25 @@
     50% { opacity: 1; transform: scale(1.2); }
   }
 
+  /* Volume slider styling */
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #06b6d4;
+    cursor: pointer;
+  }
+
+  .slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #06b6d4;
+    cursor: pointer;
+    border: none;
+  }
+
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
