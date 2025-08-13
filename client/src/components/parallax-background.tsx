@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FluidBackground } from './fluid-background';
 
 export function ParallaxBackground() {
   const [scrollY, setScrollY] = useState(0);
@@ -41,9 +42,12 @@ export function ParallaxBackground() {
         }}
       />
 
+      {/* Fluid gradient wave and particle effects */}
+      <FluidBackground />
+
       {/* Animated purple accent elements */}
       <div 
-        className="fixed inset-0 w-full h-screen z-2"
+        className="fixed inset-0 w-full h-screen z-5"
         style={{
           transform: `translateY(${scrollY * 0.2}px)`,
         }}
