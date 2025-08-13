@@ -3,52 +3,56 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(210, 25%, 7.8431%);
-  --card: hsl(180, 6.6667%, 97.0588%);
-  --card-foreground: hsl(210, 25%, 7.8431%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(210, 25%, 7.8431%);
-  --primary: hsl(203.8863, 88.2845%, 53.1373%);
+  --background: hsl(220, 15%, 95%);
+  --foreground: hsl(220, 25%, 15%);
+  --card: hsl(220, 15%, 95%);
+  --card-foreground: hsl(220, 25%, 15%);
+  --popover: hsl(220, 15%, 95%);
+  --popover-foreground: hsl(220, 25%, 15%);
+  --primary: hsl(193, 85%, 45%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(210, 25%, 7.8431%);
+  --secondary: hsl(220, 25%, 15%);
   --secondary-foreground: hsl(0, 0%, 100%);
-  --muted: hsl(240, 1.9608%, 90%);
-  --muted-foreground: hsl(210, 25%, 7.8431%);
-  --accent: hsl(211.5789, 51.3514%, 92.7451%);
-  --accent-foreground: hsl(203.8863, 88.2845%, 53.1373%);
+  --muted: hsl(220, 15%, 88%);
+  --muted-foreground: hsl(220, 25%, 35%);
+  --accent: hsl(220, 15%, 90%);
+  --accent-foreground: hsl(193, 85%, 45%);
   --destructive: hsl(356.3033, 90.5579%, 54.3137%);
   --destructive-foreground: hsl(0, 0%, 100%);
-  --border: hsl(201.4286, 30.4348%, 90.9804%);
-  --input: hsl(200, 23.0769%, 97.4510%);
-  --ring: hsl(202.8169, 89.1213%, 53.1373%);
-  --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+  --border: hsl(220, 15%, 85%);
+  --input: hsl(220, 15%, 92%);
+  --ring: hsl(193, 85%, 45%);
+  --chart-1: hsl(193, 85%, 45%);
   --chart-2: hsl(159.7826, 100%, 36.0784%);
   --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
   --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
   --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
-  --sidebar: hsl(180, 6.6667%, 97.0588%);
-  --sidebar-foreground: hsl(210, 25%, 7.8431%);
-  --sidebar-primary: hsl(203.8863, 88.2845%, 53.1373%);
+  --sidebar: hsl(220, 15%, 95%);
+  --sidebar-foreground: hsl(220, 25%, 15%);
+  --sidebar-primary: hsl(193, 85%, 45%);
   --sidebar-primary-foreground: hsl(0, 0%, 100%);
-  --sidebar-accent: hsl(211.5789, 51.3514%, 92.7451%);
-  --sidebar-accent-foreground: hsl(203.8863, 88.2845%, 53.1373%);
-  --sidebar-border: hsl(205.0000, 25.0000%, 90.5882%);
-  --sidebar-ring: hsl(202.8169, 89.1213%, 53.1373%);
+  --sidebar-accent: hsl(220, 15%, 90%);
+  --sidebar-accent-foreground: hsl(193, 85%, 45%);
+  --sidebar-border: hsl(220, 15%, 85%);
+  --sidebar-ring: hsl(193, 85%, 45%);
   
-  /* Nexus custom colors */
-  --nexus-black: hsl(0, 0%, 0%);
-  --nexus-dark: hsl(0, 0%, 10.2%);
-  --nexus-gray: hsl(0, 0%, 16.5%);
-  --nexus-cyan: hsl(193, 100%, 50%);
-  --nexus-success: hsl(154, 100%, 50%);
-  --nexus-warning: hsl(38, 100%, 50%);
-  --nexus-error: hsl(0, 100%, 63%);
+  /* Nexus neumorphism colors */
+  --nexus-bg: hsl(220, 15%, 95%);
+  --nexus-surface: hsl(220, 15%, 93%);
+  --nexus-text: hsl(220, 25%, 15%);
+  --nexus-text-light: hsl(220, 15%, 45%);
+  --nexus-primary: hsl(193, 85%, 45%);
+  --nexus-primary-light: hsl(193, 85%, 55%);
+  --nexus-shadow: hsl(220, 15%, 85%);
+  --nexus-highlight: hsl(0, 0%, 100%);
+  --nexus-success: hsl(154, 60%, 45%);
+  --nexus-warning: hsl(38, 85%, 55%);
+  --nexus-error: hsl(0, 75%, 55%);
   
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: "Fira Code", "JetBrains Mono", monospace;
-  --radius: 1.3rem;
+  --radius: 1rem;
 }
 
 .dark {
@@ -101,14 +105,50 @@
 }
 
 @layer utilities {
-  .glass-effect {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
+  .neumorphism {
+    background: var(--nexus-surface);
+    box-shadow: 
+      8px 8px 16px var(--nexus-shadow),
+      -8px -8px 16px var(--nexus-highlight);
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
+  .neumorphism-inset {
+    background: var(--nexus-surface);
+    box-shadow: 
+      inset 4px 4px 8px var(--nexus-shadow),
+      inset -4px -4px 8px var(--nexus-highlight);
+  }
+
+  .neumorphism-pressed {
+    background: var(--nexus-surface);
+    box-shadow: 
+      inset 6px 6px 12px var(--nexus-shadow),
+      inset -6px -6px 12px var(--nexus-highlight);
+  }
+
+  .neumorphism-button {
+    background: var(--nexus-surface);
+    box-shadow: 
+      6px 6px 12px var(--nexus-shadow),
+      -6px -6px 12px var(--nexus-highlight);
+    transition: all 0.2s ease;
+  }
+
+  .neumorphism-button:hover {
+    box-shadow: 
+      4px 4px 8px var(--nexus-shadow),
+      -4px -4px 8px var(--nexus-highlight);
+  }
+
+  .neumorphism-button:active {
+    box-shadow: 
+      inset 3px 3px 6px var(--nexus-shadow),
+      inset -3px -3px 6px var(--nexus-highlight);
+  }
+
   .gradient-text {
-    background: linear-gradient(45deg, var(--nexus-cyan), #ffffff);
+    background: linear-gradient(45deg, var(--nexus-primary), var(--nexus-primary-light));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -119,8 +159,10 @@
   }
 
   .service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+    transform: translateY(-4px);
+    box-shadow: 
+      12px 12px 24px var(--nexus-shadow),
+      -12px -12px 24px var(--nexus-highlight);
   }
 
   .animate-fade-in {

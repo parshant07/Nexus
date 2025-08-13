@@ -18,58 +18,58 @@ export function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 glass-effect">
+    <nav className="fixed top-0 w-full z-50 neumorphism bg-nexus-surface/95 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-gradient-to-r from-nexus-cyan to-white rounded-lg flex items-center justify-center">
-              <span className="text-nexus-black font-bold text-sm">N</span>
+            <div className="w-8 h-8 neumorphism rounded-lg flex items-center justify-center">
+              <span className="text-nexus-primary font-bold text-sm">N</span>
             </div>
-            <span className="text-xl font-semibold">Nexus App Developers</span>
+            <span className="text-xl font-semibold text-nexus-text">Nexus App Developers</span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-8">
             <button
               onClick={() => scrollToSection("home")}
-              className="hover:text-nexus-cyan transition-colors"
+              className="text-nexus-text hover:text-nexus-primary transition-colors"
             >
               Home
             </button>
             <button
               onClick={() => scrollToSection("about")}
-              className="hover:text-nexus-cyan transition-colors"
+              className="text-nexus-text hover:text-nexus-primary transition-colors"
             >
               About
             </button>
             <button
               onClick={() => scrollToSection("services")}
-              className="hover:text-nexus-cyan transition-colors"
+              className="text-nexus-text hover:text-nexus-primary transition-colors"
             >
               Services
             </button>
             <button
               onClick={() => scrollToSection("showcase")}
-              className="hover:text-nexus-cyan transition-colors"
+              className="text-nexus-text hover:text-nexus-primary transition-colors"
             >
               Showcase
             </button>
             <button
               onClick={() => scrollToSection("testimonials")}
-              className="hover:text-nexus-cyan transition-colors"
+              className="text-nexus-text hover:text-nexus-primary transition-colors"
             >
               Testimonials
             </button>
             <button
               onClick={() => scrollToSection("faq")}
-              className="hover:text-nexus-cyan transition-colors"
+              className="text-nexus-text hover:text-nexus-primary transition-colors"
             >
               FAQ
             </button>
             <button
               onClick={() => scrollToSection("contact")}
-              className="bg-nexus-cyan text-nexus-black px-4 py-2 rounded-lg hover:bg-white transition-colors"
+              className="neumorphism-button text-nexus-primary px-4 py-2 rounded-lg font-medium"
             >
               Contact
             </button>
@@ -77,7 +77,7 @@ export function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden"
+            className="md:hidden text-nexus-text"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -90,46 +90,46 @@ export function Navigation() {
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 bg-nexus-dark">
+          <div className="px-2 pt-2 pb-3 space-y-1 neumorphism-inset bg-nexus-surface">
             <button
               onClick={() => scrollToSection("home")}
-              className="block px-3 py-2 hover:text-nexus-cyan w-full text-left"
+              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
             >
               Home
             </button>
             <button
               onClick={() => scrollToSection("about")}
-              className="block px-3 py-2 hover:text-nexus-cyan w-full text-left"
+              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
             >
               About
             </button>
             <button
               onClick={() => scrollToSection("services")}
-              className="block px-3 py-2 hover:text-nexus-cyan w-full text-left"
+              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
             >
               Services
             </button>
             <button
               onClick={() => scrollToSection("showcase")}
-              className="block px-3 py-2 hover:text-nexus-cyan w-full text-left"
+              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
             >
               Showcase
             </button>
             <button
               onClick={() => scrollToSection("testimonials")}
-              className="block px-3 py-2 hover:text-nexus-cyan w-full text-left"
+              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
             >
               Testimonials
             </button>
             <button
               onClick={() => scrollToSection("faq")}
-              className="block px-3 py-2 hover:text-nexus-cyan w-full text-left"
+              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
             >
               FAQ
             </button>
             <button
               onClick={() => scrollToSection("contact")}
-              className="block px-3 py-2 bg-nexus-cyan text-nexus-black rounded-lg mx-3 text-center"
+              className="block px-3 py-2 neumorphism-button text-nexus-primary rounded-lg mx-3 text-center"
             >
               Contact
             </button>

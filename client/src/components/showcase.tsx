@@ -24,33 +24,33 @@ export function Showcase() {
   ];
 
   return (
-    <section id="showcase" className="py-20 bg-nexus-dark">
+    <section id="showcase" className="py-20 bg-nexus-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-nexus-text">
             Our <span className="gradient-text">Portfolio</span>
           </h2>
-          <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+          <p className="text-lg text-nexus-text-light max-w-3xl mx-auto">
             Discover how we've helped businesses transform their digital presence with innovative solutions and cutting-edge technology.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
           {projects.map((project, index) => (
-            <div key={index} className="glass-effect rounded-2xl overflow-hidden">
+            <div key={index} className="neumorphism rounded-2xl overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
                 className="w-full h-64 object-cover"
               />
               <div className="p-8">
-                <h3 className="text-2xl font-semibold mb-4">{project.title}</h3>
-                <p className="text-gray-300 mb-6">{project.description}</p>
+                <h3 className="text-2xl font-semibold mb-4 text-nexus-text">{project.title}</h3>
+                <p className="text-nexus-text-light mb-6">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.technologies.map((tech, techIndex) => (
                     <span
                       key={techIndex}
-                      className="bg-nexus-cyan text-nexus-black px-3 py-1 rounded-lg text-sm"
+                      className="neumorphism-inset text-nexus-primary px-3 py-1 rounded-lg text-sm"
                     >
                       {tech}
                     </span>
@@ -58,10 +58,10 @@ export function Showcase() {
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-sm text-gray-400">Results</div>
-                    <div className="text-nexus-cyan font-semibold">{project.result}</div>
+                    <div className="text-sm text-nexus-text-light">Results</div>
+                    <div className="text-nexus-primary font-semibold">{project.result}</div>
                   </div>
-                  <button className="text-nexus-cyan hover:text-white transition-colors">
+                  <button className="text-nexus-primary hover:text-nexus-text transition-colors">
                     View Case Study →
                   </button>
                 </div>
@@ -73,9 +73,9 @@ export function Showcase() {
         {/* Project Statistics */}
         <div className="grid md:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
-            <div key={index} className="text-center glass-effect p-6 rounded-xl">
-              <div className="text-3xl font-bold text-nexus-cyan mb-2">{stat.value}</div>
-              <div className="text-sm text-gray-400">{stat.label}</div>
+            <div key={index} className="text-center neumorphism p-6 rounded-xl">
+              <div className="text-3xl font-bold text-nexus-primary mb-2">{stat.value}</div>
+              <div className="text-sm text-nexus-text-light">{stat.label}</div>
             </div>
           ))}
         </div>

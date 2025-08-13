@@ -32,34 +32,34 @@ export function FAQ() {
   };
 
   return (
-    <section id="faq" className="py-20 bg-nexus-dark">
+    <section id="faq" className="py-20 bg-nexus-surface">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-nexus-text">
             Frequently Asked <span className="gradient-text">Questions</span>
           </h2>
-          <p className="text-lg text-gray-300">
+          <p className="text-lg text-nexus-text-light">
             Get answers to the most common questions about our services and development process.
           </p>
         </div>
 
         <div className="space-y-4">
           {faqs.map((faq, index) => (
-            <div key={index} className="glass-effect rounded-xl overflow-hidden">
+            <div key={index} className="neumorphism rounded-xl overflow-hidden">
               <button
-                className="w-full px-6 py-6 text-left flex justify-between items-center hover:bg-nexus-gray transition-colors"
+                className="w-full px-6 py-6 text-left flex justify-between items-center hover:bg-nexus-bg/50 transition-colors"
                 onClick={() => toggleFAQ(index)}
               >
-                <span className="text-lg font-semibold">{faq.question}</span>
+                <span className="text-lg font-semibold text-nexus-text">{faq.question}</span>
                 <ChevronDown
-                  className={`w-6 h-6 transition-transform ${
+                  className={`w-6 h-6 transition-transform text-nexus-primary ${
                     openFAQ === index ? "rotate-180" : ""
                   }`}
                 />
               </button>
               {openFAQ === index && (
                 <div className="px-6 pb-6">
-                  <p className="text-gray-300">{faq.answer}</p>
+                  <p className="text-nexus-text-light">{faq.answer}</p>
                 </div>
               )}
             </div>
