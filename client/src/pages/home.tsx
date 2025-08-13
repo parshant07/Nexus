@@ -8,7 +8,6 @@ import { FAQ } from "@/components/faq";
 import { ContactForm } from "@/components/contact-form";
 import { Footer } from "@/components/footer";
 import { ParallaxBackground } from "@/components/parallax-background";
-import { MusicPlayer } from "@/components/music-player";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function Home() {
@@ -127,7 +126,6 @@ export default function Home() {
 
       <Footer />
       </div>
-      <MusicPlayer />
     </div>
   );
 }
