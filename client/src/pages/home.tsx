@@ -12,7 +12,7 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="text-white font-inter overflow-x-hidden relative">
+    <div className="text-white font-inter overflow-x-hidden relative min-h-screen">
       <ParallaxBackground />
       <div className="relative z-10">
         <Navigation />

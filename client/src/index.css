@@ -104,10 +104,9 @@
   
   html {
     background: #000;
-  }
-  
-  html {
     scroll-behavior: smooth;
+    height: 100%;
+    overflow-x: hidden;
   }
 }
 
@@ -147,6 +146,17 @@
 
   .animate-slide-up {
     animation: slideUp 0.8s ease-out;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.5; }
+  }
+  
+  @keyframes float3d {
+    0%, 100% { transform: translateZ(0px) rotateX(0deg) rotateY(0deg); }
+    33% { transform: translateZ(20px) rotateX(2deg) rotateY(1deg); }
+    66% { transform: translateZ(-10px) rotateX(-1deg) rotateY(-2deg); }
   }
 
   .animate-float {
