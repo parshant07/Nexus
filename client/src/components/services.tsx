@@ -1,4 +1,5 @@
 import { Star, Smartphone, Globe, Cloud, BarChart3, Zap } from "lucide-react";
+import { AIBackground } from "./ai-background";
 
 export function Services() {
   const services = [
@@ -41,8 +42,13 @@ export function Services() {
   ];
 
   return (
-    <section id="services" className="py-20 bg-nexus-bg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-20 bg-nexus-bg relative overflow-hidden">
+      {/* AI Background Animation for Services */}
+      <div className="absolute inset-0 opacity-20">
+        <AIBackground />
+      </div>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-6 text-nexus-text">
             Our <span className="gradient-text">Services</span>

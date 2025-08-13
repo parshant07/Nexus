@@ -17,7 +17,8 @@ Preferred communication style: Simple, everyday language.
 - **UI Components**: Radix UI primitives with shadcn/ui component library for accessible, customizable components
 - **State Management**: React Query (TanStack Query) for server state management and API caching
 - **Forms**: React Hook Form with Zod validation for type-safe form handling
-- **Animations**: CSS-based animations with Lenis smooth scrolling integration
+- **Animations**: Advanced CSS-based animations with AI-themed effects including neural networks, floating particles, code rain, and geometric shapes
+- **AI Background Effects**: Dynamic neural network visualization, floating geometry, matrix-style code rain, and pulsing orbs
 - **Build Tool**: Vite for fast development and optimized production builds
 
 ### Backend Architecture
