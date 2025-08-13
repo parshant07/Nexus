@@ -19,7 +19,7 @@ export function SimpleTestBackground() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
       // Draw a simple moving circle to test
-      ctx.fillStyle = '#8b5cf6';
+      ctx.fillStyle = '#7c3aed';
       ctx.beginPath();
       ctx.arc(
         canvas.width / 2 + Math.sin(frame * 0.05) * 100,
@@ -32,7 +32,7 @@ export function SimpleTestBackground() {
 
       // Draw some static particles
       for (let i = 0; i < 50; i++) {
-        ctx.fillStyle = `rgba(139, 92, 246, ${0.3 + Math.sin(frame * 0.1 + i) * 0.3})`;
+        ctx.fillStyle = `rgba(124, 58, 237, ${0.3 + Math.sin(frame * 0.1 + i) * 0.3})`;
         ctx.beginPath();
         ctx.arc(
           (i * 30) % canvas.width,

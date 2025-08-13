@@ -36,13 +36,13 @@
   --sidebar-border: hsl(220, 15%, 85%);
   --sidebar-ring: hsl(193, 85%, 45%);
   
-  /* Nexus neumorphism colors - Black & Purple Theme */
+  /* Nexus neumorphism colors - Black & Violet Theme */
   --nexus-bg: hsl(260, 20%, 8%);
   --nexus-surface: hsl(260, 15%, 12%);
   --nexus-text: hsl(0, 0%, 95%);
   --nexus-text-light: hsl(260, 10%, 70%);
-  --nexus-primary: hsl(270, 80%, 65%);
-  --nexus-primary-light: hsl(270, 70%, 75%);
+  --nexus-primary: hsl(271, 81%, 56%);
+  --nexus-primary-light: hsl(270, 75%, 65%);
   --nexus-shadow: hsl(260, 25%, 5%);
   --nexus-highlight: hsl(260, 20%, 18%);
   --nexus-success: hsl(154, 60%, 45%);
@@ -111,7 +111,7 @@
     box-shadow: 
       8px 8px 16px var(--nexus-shadow),
       -8px -8px 16px var(--nexus-highlight);
-    border: 1px solid rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(124, 58, 237, 0.1);
   }
 
   .neumorphism-inset {
@@ -134,14 +134,14 @@
       6px 6px 12px var(--nexus-shadow),
       -6px -6px 12px var(--nexus-highlight);
     transition: all 0.2s ease;
-    border: 1px solid rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(124, 58, 237, 0.1);
   }
 
   .neumorphism-button:hover {
     box-shadow: 
       4px 4px 8px var(--nexus-shadow),
       -4px -4px 8px var(--nexus-highlight);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(124, 58, 237, 0.3);
   }
 
   .neumorphism-button:active {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { SimpleTestBackground } from './simple-test-background';
+import { FluidBackground } from './fluid-background';
 
 export function ParallaxBackground() {
   const [scrollY, setScrollY] = useState(0);
@@ -43,7 +43,7 @@ export function ParallaxBackground() {
       />
 
       {/* Fluid gradient wave and particle effects */}
-      <SimpleTestBackground />
+      <FluidBackground />
 
       {/* Animated purple accent elements */}
       <div 
@@ -53,8 +53,8 @@ export function ParallaxBackground() {
           zIndex: 3
         }}
       >
-        <div className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-purple-500/10 to-violet-600/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-40 left-20 w-80 h-80 bg-gradient-to-tr from-indigo-500/10 to-purple-500/5 rounded-full blur-2xl animate-pulse animation-delay-3000" />
+        <div className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-violet-600/10 to-violet-800/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-40 left-20 w-80 h-80 bg-gradient-to-tr from-violet-500/10 to-violet-700/5 rounded-full blur-2xl animate-pulse animation-delay-3000" />
       </div>
     </>
   );
