@@ -2,25 +2,32 @@ import { useEffect, useState } from "react";
 
 export function ParallaxBackground() {
   const [scrollY, setScrollY] = useState(0);
+  const [time, setTime] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrollY(window.scrollY);
     };
 
-    // Use passive listener for better performance
+    const animationTimer = setInterval(() => {
+      setTime(prev => prev + 0.1);
+    }, 50);
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearInterval(animationTimer);
+    };
   }, []);
 
-  // Calculate rotation and movement based on scroll
-  const rotateX = scrollY * 0.05; // Subtle X rotation
-  const rotateY = scrollY * 0.02; // Subtle Y rotation
-  const translateZ = Math.sin(scrollY * 0.001) * 50; // Oscillating Z movement
+  // Calculate 3D transformations based on scroll
+  const rotateX = scrollY * 0.05;
+  const rotateY = scrollY * 0.02;
+  const translateZ = Math.sin(scrollY * 0.001) * 50;
 
   return (
     <>
-      {/* Main 3D Background */}
+      {/* AI Animated 3D Background */}
       <div 
         className="fixed inset-0 w-full h-full z-0 overflow-hidden"
         style={{
@@ -30,13 +37,10 @@ export function ParallaxBackground() {
           height: "100%",
         }}
       >
+        {/* Main AI Animation Layer */}
         <div
-          className="absolute inset-0 w-full h-full"
+          className="absolute inset-0 w-full h-full ai-neural-network"
           style={{
-            background: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2832&q=80')`,
-            backgroundSize: "120% 120%",
-            backgroundPosition: `${50 + scrollY * 0.02}% ${50 + scrollY * 0.01}%`,
-            backgroundRepeat: "no-repeat",
             transform: `
               translateY(${scrollY * 0.3}px) 
               translateZ(${translateZ}px)
@@ -45,37 +49,78 @@ export function ParallaxBackground() {
               scale(1.1)
             `,
             transformStyle: "preserve-3d",
-            willChange: "transform, background-position",
+            willChange: "transform",
             minHeight: "120vh",
+            background: `
+              radial-gradient(circle at ${20 + Math.sin(time) * 30}% ${30 + Math.cos(time) * 40}%, 
+                rgba(0, 255, 255, 0.3) 0%, transparent 40%),
+              radial-gradient(circle at ${70 + Math.cos(time * 0.7) * 25}% ${60 + Math.sin(time * 0.8) * 35}%, 
+                rgba(147, 51, 234, 0.2) 0%, transparent 50%),
+              radial-gradient(circle at ${40 + Math.sin(time * 1.2) * 20}% ${80 + Math.cos(time * 0.9) * 30}%, 
+                rgba(59, 130, 246, 0.25) 0%, transparent 45%),
+              linear-gradient(45deg, 
+                rgba(0, 0, 0, 0.9) 0%, 
+                rgba(15, 23, 42, 0.8) 50%, 
+                rgba(0, 0, 0, 0.95) 100%)
+            `,
           }}
         />
         
-        {/* Secondary layer for depth */}
+        {/* AI Circuit Pattern Layer */}
         <div
-          className="absolute inset-0 w-full h-full opacity-20"
+          className="absolute inset-0 w-full h-full ai-circuit-pattern"
           style={{
-            background: `url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2952&q=80')`,
-            backgroundSize: "cover",
-            backgroundPosition: `${50 - scrollY * 0.01}% ${50 - scrollY * 0.005}%`,
-            backgroundRepeat: "no-repeat",
             transform: `
-              translateY(${scrollY * 0.1}px) 
-              translateZ(${translateZ * 0.5}px)
-              rotateX(${-rotateX * 0.5}deg) 
-              rotateY(${-rotateY * 0.5}deg)
+              translateY(${scrollY * 0.15}px) 
+              translateZ(${translateZ * 0.3}px)
+              rotateX(${-rotateX * 0.3}deg) 
+              rotateY(${-rotateY * 0.3}deg)
             `,
             transformStyle: "preserve-3d",
-            willChange: "transform, background-position",
+            willChange: "transform",
+            opacity: 0.4,
+          }}
+        />
+        
+        {/* Floating AI Particles */}
+        <div
+          className="absolute inset-0 w-full h-full ai-particles"
+          style={{
+            transform: `
+              translateY(${scrollY * 0.1}px) 
+              translateZ(${translateZ * 0.7}px)
+              rotateX(${rotateX * 0.2}deg) 
+              rotateY(${rotateY * 0.5}deg)
+            `,
+            transformStyle: "preserve-3d",
+            willChange: "transform",
+            opacity: 0.6,
+          }}
+        />
+        
+        {/* Neural Network Grid */}
+        <div
+          className="absolute inset-0 w-full h-full ai-neural-grid"
+          style={{
+            transform: `
+              translateY(${scrollY * 0.2}px) 
+              translateZ(${translateZ * 0.4}px)
+              rotateX(${-rotateX * 0.4}deg) 
+              rotateY(${rotateY * 0.3}deg)
+            `,
+            transformStyle: "preserve-3d",
+            willChange: "transform",
+            opacity: 0.3,
           }}
         />
       </div>
       
-      {/* Animated particles overlay */}
+      {/* Dynamic Light Rays */}
       <div 
-        className="fixed inset-0 w-full h-full z-0 pointer-events-none opacity-30"
+        className="fixed inset-0 w-full h-full z-0 pointer-events-none ai-light-rays"
         style={{
-          background: `radial-gradient(circle at ${50 + Math.sin(scrollY * 0.001) * 20}% ${50 + Math.cos(scrollY * 0.001) * 20}%, rgba(0, 255, 255, 0.1) 0%, transparent 50%)`,
-          animation: "pulse 4s ease-in-out infinite",
+          opacity: 0.5,
+          transform: `rotate(${time * 2}deg)`,
         }}
       />
     </>
