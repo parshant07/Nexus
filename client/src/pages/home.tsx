@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className="text-white font-inter overflow-x-hidden relative min-h-screen">
       <ParallaxBackground />
-      <div className="relative z-50">
+      <div className="relative z-10">
         <Navigation />
         <Hero />
         <About />
