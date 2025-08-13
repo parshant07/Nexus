@@ -207,9 +207,68 @@
     }
   }
 
-  @keyframes orbit {
-    0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
-    100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+  @keyframes cloud-drift {
+    0% {
+      transform: translateX(-20px) translateY(0px) scale(1);
+    }
+    33% {
+      transform: translateX(10px) translateY(-10px) scale(1.1);
+    }
+    66% {
+      transform: translateX(-5px) translateY(5px) scale(0.9);
+    }
+    100% {
+      transform: translateX(-20px) translateY(0px) scale(1);
+    }
+  }
+
+  @keyframes dot-pulse {
+    0%, 100% {
+      opacity: 0.2;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.5);
+    }
+  }
+
+  @keyframes wave-gentle {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes tech-glow {
+    0%, 100% {
+      opacity: 0.2;
+      filter: drop-shadow(0 0 2px var(--nexus-primary));
+    }
+    50% {
+      opacity: 0.6;
+      filter: drop-shadow(0 0 8px var(--nexus-primary));
+    }
+  }
+
+  @keyframes parallax-float {
+    0% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-15px) rotate(90deg);
+    }
+    50% {
+      transform: translateY(-30px) rotate(180deg);
+    }
+    75% {
+      transform: translateY(-15px) rotate(270deg);
+    }
+    100% {
+      transform: translateY(0px) rotate(360deg);
+    }
   }
 
   @keyframes neural-pulse {
@@ -266,8 +325,24 @@
     animation: pulse-glow 3s ease-in-out infinite;
   }
 
-  .animate-orbit {
-    animation: orbit 20s linear infinite;
+  .animate-cloud-drift {
+    animation: cloud-drift 20s ease-in-out infinite;
+  }
+
+  .animate-dot-pulse {
+    animation: dot-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-wave-gentle {
+    animation: wave-gentle 8s ease-in-out infinite;
+  }
+
+  .animate-tech-glow {
+    animation: tech-glow 4s ease-in-out infinite;
+  }
+
+  .animate-parallax-float {
+    animation: parallax-float 15s ease-in-out infinite;
   }
 
   .animate-neural-pulse {

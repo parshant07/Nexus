@@ -1,5 +1,6 @@
 import { AIBackground, MatrixRain, PulsingOrbs } from "./ai-background";
 import { AdvancedNeuralNetwork, FloatingGeometry, CodeRain, AIWaveform } from "./advanced-ai-effects";
+import { FloatingClouds, AnimatedGridDots, SmoothWaves, TechCircuits, ParallaxShapes } from "./beesolver-animations";
 
 export function Hero() {
   return (
@@ -15,6 +16,13 @@ export function Hero() {
       <FloatingGeometry />
       <CodeRain />
       <AIWaveform />
+      
+      {/* Beesolver-inspired Animations */}
+      <FloatingClouds />
+      <AnimatedGridDots />
+      <SmoothWaves />
+      <TechCircuits />
+      <ParallaxShapes />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <div className="animate-fade-in">

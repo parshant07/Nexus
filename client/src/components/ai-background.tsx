@@ -122,18 +122,7 @@ export function AIBackground() {
         ))}
       </div>
 
-      {/* Orbiting Elements */}
-      <div className="absolute top-1/4 left-1/4 w-32 h-32">
-        <div className="animate-orbit">
-          <div className="w-3 h-3 bg-nexus-primary rounded-full opacity-60"></div>
-        </div>
-      </div>
-      
-      <div className="absolute top-2/3 right-1/3 w-24 h-24">
-        <div className="animate-orbit animation-delay-2000">
-          <div className="w-2 h-2 bg-nexus-primary-light rounded-full opacity-50"></div>
-        </div>
-      </div>
+
 
       {/* Gradient Shifting Background */}
       <div
