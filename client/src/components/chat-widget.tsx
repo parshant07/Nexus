@@ -123,9 +123,9 @@ export function ChatWidget() {
               />
               <button 
                 onClick={handleSendMessage}
-                className="w-10 h-10 bg-nexus-primary rounded-lg flex items-center justify-center hover:bg-nexus-primary-light transition-colors icon-container-3d"
+                className="w-10 h-10 bg-white rounded-lg flex items-center justify-center hover:bg-gray-50 transition-colors icon-container-3d border border-nexus-border"
               >
-                <Send className="w-4 h-4 text-white" />
+                <Send className="w-5 h-5 text-nexus-primary" />
               </button>
             </div>
             
