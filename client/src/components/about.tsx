@@ -1,14 +1,7 @@
-import { PulsingOrbs } from "./ai-background";
-
 export function About() {
   return (
-    <section id="about" className="py-20 bg-nexus-surface relative overflow-hidden">
-      {/* Subtle AI Background for About Section */}
-      <div className="absolute inset-0 opacity-30">
-        <PulsingOrbs />
-      </div>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="about" className="py-20 bg-nexus-surface">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-3xl md:text-5xl font-bold mb-6 text-nexus-text">
