@@ -48,21 +48,21 @@ export function FluidBackground() {
     const drawGradientWaves = (time: number) => {
       // Create multiple gradient layers for more complex effects
       const gradient1 = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 0, canvas.width/2, canvas.height/2, Math.max(canvas.width, canvas.height));
-      gradient1.addColorStop(0, 'rgba(139, 92, 246, 0.15)');
-      gradient1.addColorStop(0.4, 'rgba(168, 85, 247, 0.08)');
-      gradient1.addColorStop(0.8, 'rgba(124, 58, 237, 0.12)');
-      gradient1.addColorStop(1, 'rgba(139, 92, 246, 0.05)');
+      gradient1.addColorStop(0, 'rgba(139, 92, 246, 0.3)');
+      gradient1.addColorStop(0.4, 'rgba(168, 85, 247, 0.15)');
+      gradient1.addColorStop(0.8, 'rgba(124, 58, 237, 0.2)');
+      gradient1.addColorStop(1, 'rgba(139, 92, 246, 0.1)');
 
       const gradient2 = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      gradient2.addColorStop(0, 'rgba(124, 58, 237, 0.1)');
-      gradient2.addColorStop(0.3, 'rgba(139, 92, 246, 0.06)');
-      gradient2.addColorStop(0.7, 'rgba(168, 85, 247, 0.1)');
-      gradient2.addColorStop(1, 'rgba(124, 58, 237, 0.08)');
+      gradient2.addColorStop(0, 'rgba(124, 58, 237, 0.2)');
+      gradient2.addColorStop(0.3, 'rgba(139, 92, 246, 0.12)');
+      gradient2.addColorStop(0.7, 'rgba(168, 85, 247, 0.18)');
+      gradient2.addColorStop(1, 'rgba(124, 58, 237, 0.15)');
 
       const gradient3 = ctx.createLinearGradient(canvas.width, 0, 0, canvas.height);
-      gradient3.addColorStop(0, 'rgba(168, 85, 247, 0.12)');
-      gradient3.addColorStop(0.5, 'rgba(139, 92, 246, 0.04)');
-      gradient3.addColorStop(1, 'rgba(124, 58, 237, 0.1)');
+      gradient3.addColorStop(0, 'rgba(168, 85, 247, 0.2)');
+      gradient3.addColorStop(0.5, 'rgba(139, 92, 246, 0.08)');
+      gradient3.addColorStop(1, 'rgba(124, 58, 237, 0.15)');
 
       // First flowing wave layer
       ctx.fillStyle = gradient1;
@@ -136,7 +136,7 @@ export function FluidBackground() {
         particle.vy = Math.max(-1.5, Math.min(1.5, particle.vy));
 
         // Pulsing opacity
-        particle.opacity = 0.3 + Math.sin((time * 0.002) + (index * 0.1)) * 0.3;
+        particle.opacity = 0.5 + Math.sin((time * 0.002) + (index * 0.1)) * 0.4;
       });
     };
 
@@ -171,7 +171,7 @@ export function FluidBackground() {
     };
 
     const drawConnections = () => {
-      const maxDistance = 150;
+      const maxDistance = 120;
       
       for (let i = 0; i < particlesRef.current.length; i++) {
         for (let j = i + 1; j < particlesRef.current.length; j++) {
@@ -183,11 +183,11 @@ export function FluidBackground() {
           const distance = Math.sqrt(dx * dx + dy * dy);
           
           if (distance < maxDistance) {
-            const opacity = (1 - distance / maxDistance) * 0.1;
+            const opacity = (1 - distance / maxDistance) * 0.3;
             ctx.save();
             ctx.globalAlpha = opacity;
-            ctx.strokeStyle = '#8b5cf6';
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = '#a855f7';
+            ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
@@ -211,6 +211,7 @@ export function FluidBackground() {
 
     resizeCanvas();
     initParticles();
+    console.log('FluidBackground initialized with', particlesRef.current.length, 'particles');
     animate(0);
 
     const handleResize = () => {
@@ -234,7 +235,7 @@ export function FluidBackground() {
       className="fixed inset-0 w-full h-full pointer-events-none"
       style={{ 
         background: 'transparent',
-        zIndex: 1
+        zIndex: 2
       }}
     />
   );
