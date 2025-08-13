@@ -98,7 +98,12 @@
 
   body {
     @apply font-sans antialiased text-foreground;
-    background: transparent;
+    background: #000;
+    min-height: 100vh;
+  }
+  
+  html {
+    background: #000;
   }
   
   html {
