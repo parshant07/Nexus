@@ -36,19 +36,19 @@
   --sidebar-border: hsl(220, 15%, 85%);
   --sidebar-ring: hsl(193, 85%, 45%);
   
-  /* Nexus neumorphism colors - White & Silver Theme */
-  --nexus-bg: hsl(0, 0%, 98%);
-  --nexus-surface: hsl(0, 0%, 96%);
-  --nexus-text: hsl(0, 0%, 15%);
-  --nexus-text-light: hsl(0, 0%, 45%);
-  --nexus-primary: hsl(0, 0%, 60%);
-  --nexus-primary-light: hsl(0, 0%, 70%);
-  --nexus-shadow: hsl(0, 0%, 88%);
+  /* Nexus neumorphism colors - White & Light Grey Theme */
+  --nexus-bg: hsl(0, 0%, 99%);
+  --nexus-surface: hsl(0, 0%, 97%);
+  --nexus-text: hsl(0, 0%, 20%);
+  --nexus-text-light: hsl(0, 0%, 55%);
+  --nexus-primary: hsl(0, 0%, 70%);
+  --nexus-primary-light: hsl(0, 0%, 80%);
+  --nexus-shadow: hsl(0, 0%, 92%);
   --nexus-highlight: hsl(0, 0%, 100%);
   --nexus-success: hsl(154, 60%, 45%);
   --nexus-warning: hsl(38, 85%, 55%);
   --nexus-error: hsl(0, 75%, 55%);
-  --nexus-bg-rgb: 250, 250, 250;
+  --nexus-bg-rgb: 252, 252, 252;
   
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
   --font-serif: Georgia, serif;
@@ -111,7 +111,7 @@
     box-shadow: 
       8px 8px 16px var(--nexus-shadow),
       -8px -8px 16px var(--nexus-highlight);
-    border: 1px solid rgba(156, 163, 175, 0.3);
+    border: 1px solid rgba(229, 231, 235, 0.5);
   }
 
   .neumorphism-inset {
@@ -134,14 +134,14 @@
       6px 6px 12px var(--nexus-shadow),
       -6px -6px 12px var(--nexus-highlight);
     transition: all 0.2s ease;
-    border: 1px solid rgba(156, 163, 175, 0.3);
+    border: 1px solid rgba(229, 231, 235, 0.5);
   }
 
   .neumorphism-button:hover {
     box-shadow: 
       4px 4px 8px var(--nexus-shadow),
       -4px -4px 8px var(--nexus-highlight);
-    border: 1px solid rgba(156, 163, 175, 0.5);
+    border: 1px solid rgba(229, 231, 235, 0.7);
   }
 
   .neumorphism-button:active {

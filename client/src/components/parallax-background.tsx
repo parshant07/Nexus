@@ -26,16 +26,16 @@ export function ParallaxBackground() {
         }}
       />
       
-      {/* Silver gradient overlay */}
+      {/* Light grey gradient overlay */}
       <div 
         className="fixed inset-0 w-full h-screen z-1"
         style={{
           background: `linear-gradient(
             135deg, 
             rgba(var(--nexus-bg-rgb), 0.9) 0%, 
-            rgba(156, 163, 175, 0.3) 25%,
+            rgba(229, 231, 235, 0.25) 25%,
             rgba(var(--nexus-bg-rgb), 0.7) 50%, 
-            rgba(209, 213, 219, 0.2) 75%,
+            rgba(249, 250, 251, 0.15) 75%,
             rgba(var(--nexus-bg-rgb), 0.95) 100%
           )`,
           transform: `translateY(${scrollY * 0.1}px)`,
@@ -53,8 +53,8 @@ export function ParallaxBackground() {
           zIndex: 3
         }}
       >
-        <div className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-gray-400/10 to-gray-600/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-40 left-20 w-80 h-80 bg-gradient-to-tr from-gray-300/10 to-gray-500/5 rounded-full blur-2xl animate-pulse animation-delay-3000" />
+        <div className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-gray-200/15 to-gray-300/8 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-40 left-20 w-80 h-80 bg-gradient-to-tr from-gray-100/12 to-gray-200/8 rounded-full blur-2xl animate-pulse animation-delay-3000" />
       </div>
     </>
   );
