@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
+import { ChatWidget } from "@/components/chat-widget";
 import Home from "@/pages/home";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
@@ -25,6 +26,7 @@ function App() {
         <SmoothScrollProvider>
           <Toaster />
           <Router />
+          <ChatWidget />
         </SmoothScrollProvider>
       </TooltipProvider>
     </QueryClientProvider>

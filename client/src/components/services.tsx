@@ -1,6 +1,6 @@
 // 3D Service Icons Components
 const AIIcon = () => (
-  <svg viewBox="0 0 64 64" className="w-8 h-8">
+  <svg viewBox="0 0 64 64" width="32" height="32">
     <defs>
       <linearGradient id="aiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#0EA5E9" />
@@ -22,7 +22,7 @@ const AIIcon = () => (
 );
 
 const MobileIcon = () => (
-  <svg viewBox="0 0 64 64" className="w-8 h-8">
+  <svg viewBox="0 0 64 64" width="32" height="32">
     <defs>
       <linearGradient id="mobileGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#06B6D4" />
@@ -38,7 +38,7 @@ const MobileIcon = () => (
 );
 
 const WebIcon = () => (
-  <svg viewBox="0 0 64 64" className="w-8 h-8">
+  <svg viewBox="0 0 64 64" width="32" height="32">
     <defs>
       <linearGradient id="webGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#8B5CF6" />
@@ -58,7 +58,7 @@ const WebIcon = () => (
 );
 
 const CloudIcon = () => (
-  <svg viewBox="0 0 64 64" className="w-8 h-8">
+  <svg viewBox="0 0 64 64" width="32" height="32">
     <defs>
       <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#10B981" />
@@ -75,7 +75,7 @@ const CloudIcon = () => (
 );
 
 const AnalyticsIcon = () => (
-  <svg viewBox="0 0 64 64" className="w-8 h-8">
+  <svg viewBox="0 0 64 64" width="32" height="32">
     <defs>
       <linearGradient id="analyticsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#F59E0B" />
@@ -95,7 +95,7 @@ const AnalyticsIcon = () => (
 );
 
 const TransformationIcon = () => (
-  <svg viewBox="0 0 64 64" className="w-8 h-8">
+  <svg viewBox="0 0 64 64" width="32" height="32">
     <defs>
       <linearGradient id="transformGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#EF4444" />
@@ -169,8 +169,8 @@ export function Services() {
             const IconComponent = service.icon;
             return (
               <div key={index} className="service-card neumorphism p-8 rounded-2xl">
-                <div className="w-16 h-16 icon-container-3d rounded-xl flex items-center justify-center mb-6">
-                  <IconComponent className="w-8 h-8 text-nexus-primary icon-3d" />
+                <div className="w-16 h-16 icon-container-3d rounded-xl flex items-center justify-center mb-6 icon-3d">
+                  <IconComponent />
                 </div>
                 <h3 className="text-xl font-semibold mb-4 text-nexus-text">{service.title}</h3>
                 <p className="text-nexus-text-light mb-6">{service.description}</p>

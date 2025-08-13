@@ -247,32 +247,98 @@
     animation: logoFloat 8s ease-in-out infinite;
   }
 
-  /* 3D Icon Effects */
+  /* Enhanced 3D Icon Effects */
   .icon-3d {
-    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1)) 
-            drop-shadow(-1px -1px 2px rgba(255, 255, 255, 0.8));
-    transition: all 0.2s ease;
+    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.15)) 
+            drop-shadow(-2px -2px 6px rgba(255, 255, 255, 0.9))
+            drop-shadow(0px 0px 12px rgba(6, 182, 212, 0.1));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
   }
 
   .icon-3d:hover {
-    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.15)) 
-            drop-shadow(-2px -2px 4px rgba(255, 255, 255, 0.9));
-    transform: translateY(-1px);
+    filter: drop-shadow(6px 6px 12px rgba(0, 0, 0, 0.2)) 
+            drop-shadow(-3px -3px 8px rgba(255, 255, 255, 1))
+            drop-shadow(0px 0px 20px rgba(6, 182, 212, 0.2));
+    transform: translateY(-2px) rotateX(5deg) rotateY(5deg);
   }
 
-  /* Icon containers with neumorphic background */
+  /* Enhanced Icon containers with realistic neumorphic depth */
   .icon-container-3d {
-    background: var(--nexus-surface);
+    background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
     box-shadow: 
-      4px 4px 8px var(--nexus-shadow),
-      -4px -4px 8px var(--nexus-highlight);
-    transition: all 0.2s ease;
+      6px 6px 12px var(--nexus-shadow),
+      -6px -6px 12px var(--nexus-highlight),
+      inset 0px 1px 2px rgba(255, 255, 255, 0.8),
+      inset 0px -1px 2px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: visible;
   }
 
   .icon-container-3d:hover {
     box-shadow: 
-      2px 2px 4px var(--nexus-shadow),
-      -2px -2px 4px var(--nexus-highlight);
-    transform: translateY(-1px);
+      3px 3px 6px var(--nexus-shadow),
+      -3px -3px 6px var(--nexus-highlight),
+      inset 0px 2px 4px rgba(255, 255, 255, 0.9),
+      inset 0px -2px 4px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .icon-container-3d::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.1));
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .icon-container-3d:hover::before {
+    opacity: 1;
+  }
+
+  /* Chat Widget Animations */
+  .chat-float-in {
+    animation: chatFloatIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes chatFloatIn {
+    0% {
+      transform: translateY(100%) scale(0.8);
+      opacity: 0;
+    }
+    50% {
+      transform: translateY(-10%) scale(1.05);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  .chat-button-3d {
+    background: linear-gradient(145deg, #0EA5E9 0%, #3B82F6 100%);
+    box-shadow: 
+      0 8px 16px rgba(14, 165, 233, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.1),
+      inset 0 1px 2px rgba(255, 255, 255, 0.3),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .chat-button-3d:hover {
+    box-shadow: 
+      0 12px 24px rgba(14, 165, 233, 0.4),
+      0 6px 12px rgba(0, 0, 0, 0.15),
+      inset 0 2px 4px rgba(255, 255, 255, 0.4),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px) scale(1.05);
   }
 }
