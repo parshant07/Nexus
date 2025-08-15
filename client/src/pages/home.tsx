@@ -7,13 +7,11 @@ import { Testimonials } from "@/components/testimonials";
 import { FAQ } from "@/components/faq";
 import { ContactForm } from "@/components/contact-form";
 import { Footer } from "@/components/footer";
-import { ParallaxBackground } from "@/components/parallax-background";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function Home() {
   return (
     <div className="bg-nexus-bg text-nexus-text font-inter overflow-x-hidden relative">
-      <ParallaxBackground />
       <div className="relative z-10">
         <Navigation />
         <Hero />
