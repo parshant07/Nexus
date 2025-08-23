@@ -64,6 +64,11 @@ export function Navigation() {
                     ? "text-nexus-primary"
                     : "text-nexus-text-light hover:text-nexus-primary"
                 }`}
+                onClick={(e) => {
+                  // Ensure we navigate to the page, not scroll to sections
+                  e.preventDefault();
+                  window.location.href = link.href;
+                }}
               >
                 {link.label}
               </Link>
@@ -98,6 +103,11 @@ export function Navigation() {
                       ? "text-nexus-primary"
                       : "text-nexus-text-light hover:text-nexus-primary"
                   }`}
+                  onClick={(e) => {
+                    // Ensure we navigate to the page, not scroll to sections
+                    e.preventDefault();
+                    window.location.href = link.href;
+                  }}
                 >
                   {link.label}
                 </Link>
