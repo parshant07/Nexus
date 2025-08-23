@@ -1,6 +1,6 @@
-// 3D Service Icons Components
+// 3D Service Icons Components with Enhanced Highlighting
 const AIIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
+  <svg viewBox="0 0 64 64" width="40" height="40" className="drop-shadow-lg">
     <defs>
       <linearGradient id="aiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#0EA5E9" />
@@ -8,107 +8,150 @@ const AIIcon = () => (
         <stop offset="100%" stopColor="#1E40AF" />
       </linearGradient>
       <linearGradient id="aiHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.4" />
-        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.1" />
+        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.6" />
+        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.2" />
       </linearGradient>
+      <filter id="aiGlow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge> 
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
     </defs>
-    <circle cx="32" cy="32" r="24" fill="url(#aiGradient)" />
-    <circle cx="32" cy="32" r="24" fill="url(#aiHighlight)" />
-    <circle cx="32" cy="28" r="16" fill="#1E40AF" opacity="0.8" />
-    <circle cx="24" cy="28" r="3" fill="#FFFFFF" />
-    <circle cx="40" cy="28" r="3" fill="#FFFFFF" />
-    <path d="M20 40 Q32 48 44 40" stroke="#FFFFFF" strokeWidth="2" fill="none" strokeLinecap="round" />
+    <circle cx="32" cy="32" r="26" fill="url(#aiGradient)" filter="url(#aiGlow)" />
+    <circle cx="32" cy="32" r="26" fill="url(#aiHighlight)" />
+    <circle cx="32" cy="28" r="18" fill="#1E40AF" opacity="0.9" />
+    <circle cx="24" cy="28" r="4" fill="#FFFFFF" />
+    <circle cx="40" cy="28" r="4" fill="#FFFFFF" />
+    <path d="M18 42 Q32 50 46 42" stroke="#FFFFFF" strokeWidth="3" fill="none" strokeLinecap="round" />
   </svg>
 );
 
 const MobileIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
+  <svg viewBox="0 0 64 64" width="40" height="40" className="drop-shadow-lg">
     <defs>
       <linearGradient id="mobileGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#06B6D4" />
         <stop offset="50%" stopColor="#0891B2" />
         <stop offset="100%" stopColor="#0E7490" />
       </linearGradient>
+      <filter id="mobileGlow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge> 
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
     </defs>
-    <rect x="18" y="8" width="28" height="48" rx="6" fill="url(#mobileGradient)" />
-    <rect x="16" y="6" width="28" height="48" rx="6" fill="#0E7490" />
-    <rect x="20" y="10" width="20" height="40" fill="#FFFFFF" opacity="0.9" />
-    <circle cx="30" cy="46" r="2" fill="#0E7490" />
+    <rect x="16" y="6" width="32" height="52" rx="8" fill="url(#mobileGradient)" filter="url(#mobileGlow)" />
+    <rect x="14" y="4" width="32" height="52" rx="8" fill="#0E7490" />
+    <rect x="18" y="8" width="24" height="44" fill="#FFFFFF" opacity="0.95" rx="2" />
+    <circle cx="32" cy="50" r="3" fill="#0E7490" />
+    <rect x="26" y="12" width="12" height="2" rx="1" fill="#0E7490" opacity="0.3" />
   </svg>
 );
 
 const WebIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
+  <svg viewBox="0 0 64 64" width="40" height="40" className="drop-shadow-lg">
     <defs>
       <linearGradient id="webGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#8B5CF6" />
         <stop offset="50%" stopColor="#7C3AED" />
         <stop offset="100%" stopColor="#6D28D9" />
       </linearGradient>
+      <filter id="webGlow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge> 
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
     </defs>
-    <circle cx="32" cy="32" r="24" fill="url(#webGradient)" />
-    <circle cx="32" cy="32" r="20" fill="#6D28D9" opacity="0.8" />
-    <path d="M12 32 Q32 12 52 32 Q32 52 12 32 Z" fill="#FFFFFF" opacity="0.2" />
-    <circle cx="32" cy="24" r="2" fill="#FFFFFF" />
-    <circle cx="24" cy="32" r="2" fill="#FFFFFF" />
-    <circle cx="40" cy="32" r="2" fill="#FFFFFF" />
-    <circle cx="32" cy="40" r="2" fill="#FFFFFF" />
-    <path d="M20 20 L44 44 M44 20 L20 44" stroke="#FFFFFF" strokeWidth="1" opacity="0.5" />
+    <circle cx="32" cy="32" r="26" fill="url(#webGradient)" filter="url(#webGlow)" />
+    <circle cx="32" cy="32" r="22" fill="#6D28D9" opacity="0.9" />
+    <path d="M10 32 Q32 10 54 32 Q32 54 10 32 Z" fill="#FFFFFF" opacity="0.3" />
+    <circle cx="32" cy="22" r="3" fill="#FFFFFF" />
+    <circle cx="22" cy="32" r="3" fill="#FFFFFF" />
+    <circle cx="42" cy="32" r="3" fill="#FFFFFF" />
+    <circle cx="32" cy="42" r="3" fill="#FFFFFF" />
+    <path d="M18 18 L46 46 M46 18 L18 46" stroke="#FFFFFF" strokeWidth="2" opacity="0.7" />
   </svg>
 );
 
 const CloudIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
+  <svg viewBox="0 0 64 64" width="40" height="40" className="drop-shadow-lg">
     <defs>
       <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#10B981" />
         <stop offset="50%" stopColor="#059669" />
         <stop offset="100%" stopColor="#047857" />
       </linearGradient>
+      <filter id="cloudGlow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge> 
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
     </defs>
-    <ellipse cx="32" cy="40" rx="20" ry="16" fill="url(#cloudGradient)" />
-    <ellipse cx="22" cy="32" rx="12" ry="10" fill="#059669" />
-    <ellipse cx="42" cy="32" rx="12" ry="10" fill="#059669" />
-    <ellipse cx="32" cy="24" rx="8" ry="6" fill="#10B981" />
-    <ellipse cx="32" cy="40" rx="16" ry="12" fill="#FFFFFF" opacity="0.3" />
+    <ellipse cx="32" cy="42" rx="22" ry="18" fill="url(#cloudGradient)" filter="url(#cloudGlow)" />
+    <ellipse cx="20" cy="32" rx="14" ry="12" fill="#059669" />
+    <ellipse cx="44" cy="32" rx="14" ry="12" fill="#059669" />
+    <ellipse cx="32" cy="22" rx="10" ry="8" fill="#10B981" />
+    <ellipse cx="32" cy="42" rx="18" ry="14" fill="#FFFFFF" opacity="0.4" />
   </svg>
 );
 
 const AnalyticsIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
+  <svg viewBox="0 0 64 64" width="40" height="40" className="drop-shadow-lg">
     <defs>
       <linearGradient id="analyticsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#F59E0B" />
         <stop offset="50%" stopColor="#D97706" />
         <stop offset="100%" stopColor="#B45309" />
       </linearGradient>
+      <filter id="analyticsGlow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge> 
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
     </defs>
-    <rect x="12" y="32" width="8" height="20" fill="url(#analyticsGradient)" rx="2" />
-    <rect x="24" y="24" width="8" height="28" fill="#D97706" rx="2" />
-    <rect x="36" y="16" width="8" height="36" fill="#F59E0B" rx="2" />
-    <rect x="48" y="20" width="8" height="32" fill="url(#analyticsGradient)" rx="2" />
-    <rect x="10" y="30" width="8" height="20" fill="#FFFFFF" opacity="0.3" rx="2" />
-    <rect x="22" y="22" width="8" height="28" fill="#FFFFFF" opacity="0.3" rx="2" />
-    <rect x="34" y="14" width="8" height="36" fill="#FFFFFF" opacity="0.3" rx="2" />
-    <rect x="46" y="18" width="8" height="32" fill="#FFFFFF" opacity="0.3" rx="2" />
+    <rect x="10" y="34" width="10" height="24" fill="url(#analyticsGradient)" rx="3" filter="url(#analyticsGlow)" />
+    <rect x="22" y="26" width="10" height="32" fill="#D97706" rx="3" filter="url(#analyticsGlow)" />
+    <rect x="34" y="18" width="10" height="40" fill="#F59E0B" rx="3" filter="url(#analyticsGlow)" />
+    <rect x="46" y="22" width="10" height="36" fill="url(#analyticsGradient)" rx="3" filter="url(#analyticsGlow)" />
+    <rect x="10" y="34" width="10" height="24" fill="#FFFFFF" opacity="0.4" rx="3" />
+    <rect x="22" y="26" width="10" height="32" fill="#FFFFFF" opacity="0.4" rx="3" />
+    <rect x="34" y="18" width="10" height="40" fill="#FFFFFF" opacity="0.4" rx="3" />
+    <rect x="46" y="22" width="10" height="36" fill="#FFFFFF" opacity="0.4" rx="3" />
   </svg>
 );
 
 const TransformationIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
+  <svg viewBox="0 0 64 64" width="40" height="40" className="drop-shadow-lg">
     <defs>
       <linearGradient id="transformGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#EF4444" />
         <stop offset="50%" stopColor="#DC2626" />
         <stop offset="100%" stopColor="#B91C1C" />
       </linearGradient>
+      <filter id="transformGlow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge> 
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
     </defs>
-    <circle cx="20" cy="20" r="12" fill="url(#transformGradient)" />
-    <circle cx="44" cy="44" r="12" fill="#DC2626" />
-    <path d="M26 26 L38 38" stroke="#EF4444" strokeWidth="4" strokeLinecap="round" />
-    <polygon points="34,32 42,32 38,40" fill="#DC2626" />
-    <circle cx="20" cy="20" r="8" fill="#FFFFFF" opacity="0.4" />
-    <circle cx="44" cy="44" r="8" fill="#FFFFFF" opacity="0.4" />
+    <circle cx="18" cy="18" r="14" fill="url(#transformGradient)" filter="url(#transformGlow)" />
+    <circle cx="46" cy="46" r="14" fill="#DC2626" filter="url(#transformGlow)" />
+    <path d="M24 24 L40 40" stroke="#EF4444" strokeWidth="5" strokeLinecap="round" />
+    <polygon points="36,34 44,34 40,42" fill="#DC2626" />
+    <circle cx="18" cy="18" r="10" fill="#FFFFFF" opacity="0.5" />
+    <circle cx="46" cy="46" r="10" fill="#FFFFFF" opacity="0.5" />
   </svg>
 );
 

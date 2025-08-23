@@ -261,21 +261,26 @@
     transform: translateY(-1px);
   }
 
-  /* Subtle Icon containers with reduced neumorphic depth */
+  /* Enhanced Icon containers with glowing highlights */
   .icon-container-3d {
-    background: linear-gradient(145deg, var(--nexus-surface) 0%, hsl(220, 20%, 10%) 100%);
+    background: linear-gradient(145deg, var(--nexus-surface) 0%, hsl(220, 20%, 12%) 100%);
     box-shadow: 
-      3px 3px 6px var(--nexus-shadow),
-      -3px -3px 6px var(--nexus-highlight);
-    transition: all 0.2s ease;
+      4px 4px 8px var(--nexus-shadow),
+      -4px -4px 8px var(--nexus-highlight),
+      inset 0 0 15px rgba(14, 165, 233, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
+    border: 1px solid rgba(14, 165, 233, 0.15);
   }
 
   .icon-container-3d:hover {
     box-shadow: 
-      2px 2px 4px var(--nexus-shadow),
-      -2px -2px 4px var(--nexus-highlight);
-    transform: translateY(-1px);
+      6px 6px 12px var(--nexus-shadow),
+      -6px -6px 12px var(--nexus-highlight),
+      inset 0 0 25px rgba(14, 165, 233, 0.15),
+      0 0 20px rgba(14, 165, 233, 0.25);
+    transform: translateY(-2px) scale(1.05);
+    border: 1px solid rgba(14, 165, 233, 0.3);
   }
 
   .icon-container-3d::before {
@@ -285,7 +290,7 @@
     left: -2px;
     right: -2px;
     bottom: -2px;
-    background: linear-gradient(45deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.1));
+    background: linear-gradient(45deg, rgba(14, 165, 233, 0.15), rgba(59, 130, 246, 0.15));
     border-radius: inherit;
     opacity: 0;
     transition: opacity 0.3s ease;
