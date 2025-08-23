@@ -5,7 +5,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { ChatWidget } from "@/components/chat-widget";
+import { HelmetProvider } from "react-helmet-async";
 import Home from "@/pages/home";
+import About from "@/pages/about";
+import Services from "@/pages/services";
+import Portfolio from "@/pages/portfolio";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
 
@@ -13,6 +17,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/about" component={About} />
+      <Route path="/services" component={Services} />
+      <Route path="/portfolio" component={Portfolio} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
@@ -21,15 +28,17 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <SmoothScrollProvider>
-          <Toaster />
-          <Router />
-          <ChatWidget />
-        </SmoothScrollProvider>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <SmoothScrollProvider>
+            <Toaster />
+            <Router />
+            <ChatWidget />
+          </SmoothScrollProvider>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </HelmetProvider>
   );
 }
 

@@ -7,11 +7,22 @@ import { Testimonials } from "@/components/testimonials";
 import { FAQ } from "@/components/faq";
 import { ContactForm } from "@/components/contact-form";
 import { Footer } from "@/components/footer";
+import { Helmet } from "react-helmet-async";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function Home() {
   return (
     <div className="bg-nexus-bg text-nexus-text font-inter overflow-x-hidden relative">
+      <Helmet>
+        <title>Nexus App Developers | AI-Native Software Development & Digital Solutions</title>
+        <meta name="description" content="Leading AI-native software development company specializing in mobile apps, web development, cloud solutions, and digital transformation. Get expert consultation today." />
+        <meta name="keywords" content="AI software development, mobile app development, web development, cloud solutions, digital transformation, custom software development, artificial intelligence" />
+        <meta property="og:title" content="Nexus App Developers - AI-Native Software Development Company" />
+        <meta property="og:description" content="Transform your business with cutting-edge AI solutions, mobile apps, and web development. Expert software development services." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="/" />
+        <link rel="canonical" href="/" />
+      </Helmet>
       <div className="relative z-10">
         <Navigation />
         <Hero />

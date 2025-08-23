@@ -1,140 +1,117 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Logo, LogoText } from "./logo";
+import { Menu, X } from "lucide-react";
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
 
+  // Close menu when route changes
   useEffect(() => {
     setIsMenuOpen(false);
   }, [location]);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-    setIsMenuOpen(false);
-  };
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/services", label: "Services" },
+    { href: "/portfolio", label: "Portfolio" },
+    { href: "/contact", label: "Contact" }
+  ];
 
   return (
-    <nav className="fixed top-0 w-full z-50 neumorphism bg-nexus-surface/95 backdrop-blur-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-nexus-bg/90 backdrop-blur-lg border-b border-nexus-border/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 hover:scale-105 transition-transform duration-200">
-            <Logo size="md" />
-            <LogoText className="hidden sm:block" />
+          <Link href="/" className="flex items-center space-x-3">
+            <div className="logo-3d">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <defs>
+                  <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#0EA5E9" />
+                    <stop offset="50%" stopColor="#3B82F6" />
+                    <stop offset="100%" stopColor="#1E40AF" />
+                  </linearGradient>
+                  <linearGradient id="logoHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.1" />
+                  </linearGradient>
+                  <filter id="logoShadow">
+                    <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#0EA5E9" floodOpacity="0.3"/>
+                  </filter>
+                </defs>
+                <circle cx="20" cy="20" r="18" fill="url(#logoGradient)" filter="url(#logoShadow)"/>
+                <circle cx="20" cy="20" r="18" fill="url(#logoHighlight)"/>
+                <path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#FFFFFF" opacity="0.9"/>
+                <circle cx="20" cy="20" r="4" fill="#1E40AF"/>
+              </svg>
+            </div>
+            <div>
+              <div className="text-xl font-bold text-nexus-text">Nexus</div>
+              <div className="text-xs text-nexus-text-light -mt-1">App Developers</div>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
-            <button
-              onClick={() => scrollToSection("home")}
-              className="text-nexus-text hover:text-nexus-primary transition-colors"
+          <div className="hidden md:flex items-center space-x-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`text-sm font-medium transition-colors ${
+                  location === link.href
+                    ? "text-nexus-primary"
+                    : "text-nexus-text-light hover:text-nexus-primary"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/contact"
+              className="bg-nexus-primary text-white px-6 py-2 rounded-lg hover:bg-nexus-primary-light transition-colors"
             >
-              Home
-            </button>
-            <button
-              onClick={() => scrollToSection("about")}
-              className="text-nexus-text hover:text-nexus-primary transition-colors"
-            >
-              About
-            </button>
-            <button
-              onClick={() => scrollToSection("services")}
-              className="text-nexus-text hover:text-nexus-primary transition-colors"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => scrollToSection("showcase")}
-              className="text-nexus-text hover:text-nexus-primary transition-colors"
-            >
-              Showcase
-            </button>
-            <button
-              onClick={() => scrollToSection("testimonials")}
-              className="text-nexus-text hover:text-nexus-primary transition-colors"
-            >
-              Testimonials
-            </button>
-            <button
-              onClick={() => scrollToSection("faq")}
-              className="text-nexus-text hover:text-nexus-primary transition-colors"
-            >
-              FAQ
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="neumorphism-button text-nexus-primary px-4 py-2 rounded-lg font-medium"
-            >
-              Contact
-            </button>
+              Get Started
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-nexus-text"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden p-2 rounded-lg text-nexus-text hover:bg-nexus-surface transition-colors"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 neumorphism-inset bg-nexus-surface">
-            <button
-              onClick={() => scrollToSection("home")}
-              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => scrollToSection("about")}
-              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
-            >
-              About
-            </button>
-            <button
-              onClick={() => scrollToSection("services")}
-              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => scrollToSection("showcase")}
-              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
-            >
-              Showcase
-            </button>
-            <button
-              onClick={() => scrollToSection("testimonials")}
-              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
-            >
-              Testimonials
-            </button>
-            <button
-              onClick={() => scrollToSection("faq")}
-              className="block px-3 py-2 hover:text-nexus-primary w-full text-left text-nexus-text"
-            >
-              FAQ
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="block px-3 py-2 neumorphism-button text-nexus-primary rounded-lg mx-3 text-center"
-            >
-              Contact
-            </button>
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden py-6 border-t border-nexus-border/50">
+            <div className="space-y-4">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`block text-sm font-medium transition-colors ${
+                    location === link.href
+                      ? "text-nexus-primary"
+                      : "text-nexus-text-light hover:text-nexus-primary"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link
+                href="/contact"
+                className="inline-block bg-nexus-primary text-white px-6 py-2 rounded-lg hover:bg-nexus-primary-light transition-colors mt-4"
+              >
+                Get Started
+              </Link>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </nav>
   );
 }
