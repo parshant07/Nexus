@@ -70,7 +70,7 @@ export function ChatWidget() {
 
       {/* Chat Widget Window */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-80 h-96 bg-nexus-surface rounded-2xl shadow-2xl border border-nexus-border overflow-hidden neumorphism chat-float-in">
+        <div className="fixed bottom-6 right-6 z-50 w-80 h-96 bg-nexus-surface rounded-2xl shadow-2xl border overflow-hidden neumorphism chat-float-in" style={{borderColor: 'var(--nexus-border)'}}>
           {/* Chat Header */}
           <div className="bg-gradient-to-r from-nexus-primary to-nexus-primary-light p-4 flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -111,7 +111,7 @@ export function ChatWidget() {
           </div>
 
           {/* Input Area */}
-          <div className="p-4 border-t border-nexus-border">
+          <div className="p-4 border-t" style={{borderColor: 'var(--nexus-border)'}}>
             <div className="flex space-x-2">
               <input
                 type="text"
@@ -123,7 +123,8 @@ export function ChatWidget() {
               />
               <button 
                 onClick={handleSendMessage}
-                className="w-10 h-10 bg-white rounded-lg flex items-center justify-center hover:bg-gray-50 transition-colors icon-container-3d border border-nexus-border"
+                className="w-10 h-10 bg-nexus-surface rounded-lg flex items-center justify-center hover:opacity-80 transition-colors icon-container-3d border"
+                style={{borderColor: 'var(--nexus-border)'}}
               >
                 <Send className="w-5 h-5 text-nexus-primary" />
               </button>
