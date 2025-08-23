@@ -110,16 +110,16 @@
   .neumorphism {
     background: var(--nexus-surface);
     box-shadow: 
-      8px 8px 16px var(--nexus-shadow),
-      -8px -8px 16px var(--nexus-highlight);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+      4px 4px 8px var(--nexus-shadow),
+      -4px -4px 8px var(--nexus-highlight);
+    border: 1px solid rgba(255, 255, 255, 0.05);
   }
 
   .neumorphism-inset {
     background: var(--nexus-surface);
     box-shadow: 
-      inset 4px 4px 8px var(--nexus-shadow),
-      inset -4px -4px 8px var(--nexus-highlight);
+      inset 2px 2px 4px var(--nexus-shadow),
+      inset -2px -2px 4px var(--nexus-highlight);
   }
 
   .neumorphism-pressed {
@@ -132,15 +132,15 @@
   .neumorphism-button {
     background: var(--nexus-surface);
     box-shadow: 
-      6px 6px 12px var(--nexus-shadow),
-      -6px -6px 12px var(--nexus-highlight);
+      3px 3px 6px var(--nexus-shadow),
+      -3px -3px 6px var(--nexus-highlight);
     transition: all 0.2s ease;
   }
 
   .neumorphism-button:hover {
     box-shadow: 
-      4px 4px 8px var(--nexus-shadow),
-      -4px -4px 8px var(--nexus-highlight);
+      2px 2px 4px var(--nexus-shadow),
+      -2px -2px 4px var(--nexus-highlight);
   }
 
   .neumorphism-button:active {
@@ -161,10 +161,10 @@
   }
 
   .service-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
     box-shadow: 
-      12px 12px 24px var(--nexus-shadow),
-      -12px -12px 24px var(--nexus-highlight);
+      6px 6px 12px var(--nexus-shadow),
+      -6px -6px 12px var(--nexus-highlight);
   }
 
   .animate-fade-in {
@@ -248,42 +248,34 @@
     animation: logoFloat 8s ease-in-out infinite;
   }
 
-  /* Enhanced 3D Icon Effects */
+  /* Subtle 3D Icon Effects */
   .icon-3d {
-    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.15)) 
-            drop-shadow(-2px -2px 6px rgba(255, 255, 255, 0.9))
-            drop-shadow(0px 0px 12px rgba(6, 182, 212, 0.1));
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    transform-style: preserve-3d;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1)) 
+            drop-shadow(-1px -1px 2px rgba(255, 255, 255, 0.05));
+    transition: all 0.2s ease;
   }
 
   .icon-3d:hover {
-    filter: drop-shadow(6px 6px 12px rgba(0, 0, 0, 0.2)) 
-            drop-shadow(-3px -3px 8px rgba(255, 255, 255, 1))
-            drop-shadow(0px 0px 20px rgba(6, 182, 212, 0.2));
-    transform: translateY(-2px) rotateX(5deg) rotateY(5deg);
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.15)) 
+            drop-shadow(-1px -1px 3px rgba(255, 255, 255, 0.08));
+    transform: translateY(-1px);
   }
 
-  /* Enhanced Icon containers with realistic neumorphic depth - Dark Theme */
+  /* Subtle Icon containers with reduced neumorphic depth */
   .icon-container-3d {
-    background: linear-gradient(145deg, hsl(220, 20%, 14%) 0%, hsl(220, 20%, 10%) 100%);
+    background: linear-gradient(145deg, var(--nexus-surface) 0%, hsl(220, 20%, 10%) 100%);
     box-shadow: 
-      6px 6px 12px var(--nexus-shadow),
-      -6px -6px 12px var(--nexus-highlight),
-      inset 0px 1px 2px rgba(255, 255, 255, 0.05),
-      inset 0px -1px 2px rgba(0, 0, 0, 0.3);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      3px 3px 6px var(--nexus-shadow),
+      -3px -3px 6px var(--nexus-highlight);
+    transition: all 0.2s ease;
     position: relative;
-    overflow: visible;
   }
 
   .icon-container-3d:hover {
     box-shadow: 
-      3px 3px 6px var(--nexus-shadow),
-      -3px -3px 6px var(--nexus-highlight),
-      inset 0px 2px 4px rgba(255, 255, 255, 0.08),
-      inset 0px -2px 4px rgba(0, 0, 0, 0.4);
-    transform: translateY(-2px);
+      2px 2px 4px var(--nexus-shadow),
+      -2px -2px 4px var(--nexus-highlight);
+    transform: translateY(-1px);
   }
 
   .icon-container-3d::before {
@@ -325,21 +317,17 @@
   }
 
   .chat-button-3d {
-    background: linear-gradient(145deg, #0EA5E9 0%, #3B82F6 100%);
+    background: linear-gradient(145deg, var(--nexus-primary) 0%, var(--nexus-primary-light) 100%);
     box-shadow: 
-      0 8px 16px rgba(14, 165, 233, 0.3),
-      0 4px 8px rgba(0, 0, 0, 0.1),
-      inset 0 1px 2px rgba(255, 255, 255, 0.3),
-      inset 0 -1px 2px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      0 4px 8px rgba(14, 165, 233, 0.2),
+      0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
   }
 
   .chat-button-3d:hover {
     box-shadow: 
-      0 12px 24px rgba(14, 165, 233, 0.4),
-      0 6px 12px rgba(0, 0, 0, 0.15),
-      inset 0 2px 4px rgba(255, 255, 255, 0.4),
-      inset 0 -2px 4px rgba(0, 0, 0, 0.15);
-    transform: translateY(-2px) scale(1.05);
+      0 6px 12px rgba(14, 165, 233, 0.3),
+      0 3px 6px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px) scale(1.02);
   }
 }
