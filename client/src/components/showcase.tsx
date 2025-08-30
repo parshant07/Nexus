@@ -61,13 +61,22 @@ export function Showcase() {
                     <div className="text-sm text-nexus-text-light">Results</div>
                     <div className="text-nexus-primary font-semibold">{project.result}</div>
                   </div>
-                  <button className="text-nexus-primary hover:text-nexus-text transition-colors">
+                  <a href="/portfolio" className="text-nexus-primary hover:text-nexus-text transition-colors">
                     View Case Study →
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="text-center mb-16">
+          <a href="/portfolio" className="inline-flex items-center px-8 py-4 text-white bg-nexus-primary hover:bg-nexus-primary-dark rounded-lg transition-colors group text-lg">
+            View Complete Portfolio
+            <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
         </div>
 
         {/* Project Statistics */}

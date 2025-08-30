@@ -10,7 +10,7 @@ import { Footer } from "@/components/footer";
 import { Helmet } from "react-helmet-async";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
-export default function Home() {
+export function Home() {
   return (
     <div className="bg-nexus-bg text-nexus-text font-inter overflow-x-hidden relative">
       <Helmet>

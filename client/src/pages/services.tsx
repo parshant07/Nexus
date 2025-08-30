@@ -1,388 +1,316 @@
-import { Navigation } from "@/components/navigation";
-import { Footer } from "@/components/footer";
+import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
-import { ArrowLeft, CheckCircle, ArrowRight } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Check, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
-// Import the 3D service icons from services component
-const AIIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
-    <defs>
-      <linearGradient id="aiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#0EA5E9" />
-        <stop offset="50%" stopColor="#3B82F6" />
-        <stop offset="100%" stopColor="#1E40AF" />
-      </linearGradient>
-      <linearGradient id="aiHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.4" />
-        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.1" />
-      </linearGradient>
-    </defs>
-    <circle cx="32" cy="32" r="24" fill="url(#aiGradient)" />
-    <circle cx="32" cy="32" r="24" fill="url(#aiHighlight)" />
-    <circle cx="32" cy="28" r="16" fill="#1E40AF" opacity="0.8" />
-    <circle cx="24" cy="28" r="3" fill="#FFFFFF" />
-    <circle cx="40" cy="28" r="3" fill="#FFFFFF" />
-    <path d="M20 40 Q32 48 44 40" stroke="#FFFFFF" strokeWidth="2" fill="none" strokeLinecap="round" />
-  </svg>
-);
+interface Service {
+  id: string;
+  title: string;
+  description: string;
+  features: string[];
+  technologies: string[];
+  price: string;
+  duration: string;
+  isActive: boolean;
+  category: string;
+  icon?: string;
+}
 
-const MobileIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
-    <defs>
-      <linearGradient id="mobileGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#06B6D4" />
-        <stop offset="50%" stopColor="#0891B2" />
-        <stop offset="100%" stopColor="#0E7490" />
-      </linearGradient>
-    </defs>
-    <rect x="18" y="8" width="28" height="48" rx="6" fill="url(#mobileGradient)" />
-    <rect x="16" y="6" width="28" height="48" rx="6" fill="#0E7490" />
-    <rect x="20" y="10" width="20" height="40" fill="#FFFFFF" opacity="0.9" />
-    <circle cx="30" cy="46" r="2" fill="#0E7490" />
-  </svg>
-);
-
-const WebIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
-    <defs>
-      <linearGradient id="webGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#8B5CF6" />
-        <stop offset="50%" stopColor="#7C3AED" />
-        <stop offset="100%" stopColor="#6D28D9" />
-      </linearGradient>
-    </defs>
-    <circle cx="32" cy="32" r="24" fill="url(#webGradient)" />
-    <circle cx="32" cy="32" r="20" fill="#6D28D9" opacity="0.8" />
-    <path d="M12 32 Q32 12 52 32 Q32 52 12 32 Z" fill="#FFFFFF" opacity="0.2" />
-    <circle cx="32" cy="24" r="2" fill="#FFFFFF" />
-    <circle cx="24" cy="32" r="2" fill="#FFFFFF" />
-    <circle cx="40" cy="32" r="2" fill="#FFFFFF" />
-    <circle cx="32" cy="40" r="2" fill="#FFFFFF" />
-    <path d="M20 20 L44 44 M44 20 L20 44" stroke="#FFFFFF" strokeWidth="1" opacity="0.5" />
-  </svg>
-);
-
-const CloudIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
-    <defs>
-      <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#10B981" />
-        <stop offset="50%" stopColor="#059669" />
-        <stop offset="100%" stopColor="#047857" />
-      </linearGradient>
-    </defs>
-    <ellipse cx="32" cy="40" rx="20" ry="16" fill="url(#cloudGradient)" />
-    <ellipse cx="22" cy="32" rx="12" ry="10" fill="#059669" />
-    <ellipse cx="42" cy="32" rx="12" ry="10" fill="#059669" />
-    <ellipse cx="32" cy="24" rx="8" ry="6" fill="#10B981" />
-    <ellipse cx="32" cy="40" rx="16" ry="12" fill="#FFFFFF" opacity="0.3" />
-  </svg>
-);
-
-const AnalyticsIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
-    <defs>
-      <linearGradient id="analyticsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#F59E0B" />
-        <stop offset="50%" stopColor="#D97706" />
-        <stop offset="100%" stopColor="#B45309" />
-      </linearGradient>
-    </defs>
-    <rect x="12" y="32" width="8" height="20" fill="url(#analyticsGradient)" rx="2" />
-    <rect x="24" y="24" width="8" height="28" fill="#D97706" rx="2" />
-    <rect x="36" y="16" width="8" height="36" fill="#F59E0B" rx="2" />
-    <rect x="48" y="20" width="8" height="32" fill="url(#analyticsGradient)" rx="2" />
-    <rect x="10" y="30" width="8" height="20" fill="#FFFFFF" opacity="0.3" rx="2" />
-    <rect x="22" y="22" width="8" height="28" fill="#FFFFFF" opacity="0.3" rx="2" />
-    <rect x="34" y="14" width="8" height="36" fill="#FFFFFF" opacity="0.3" rx="2" />
-    <rect x="46" y="18" width="8" height="32" fill="#FFFFFF" opacity="0.3" rx="2" />
-  </svg>
-);
-
-const TransformationIcon = () => (
-  <svg viewBox="0 0 64 64" width="32" height="32">
-    <defs>
-      <linearGradient id="transformGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#EF4444" />
-        <stop offset="50%" stopColor="#DC2626" />
-        <stop offset="100%" stopColor="#B91C1C" />
-      </linearGradient>
-    </defs>
-    <circle cx="20" cy="20" r="12" fill="url(#transformGradient)" />
-    <circle cx="44" cy="44" r="12" fill="#DC2626" />
-    <path d="M26 26 L38 38" stroke="#EF4444" strokeWidth="4" strokeLinecap="round" />
-    <polygon points="34,32 42,32 38,40" fill="#DC2626" />
-    <circle cx="20" cy="20" r="8" fill="#FFFFFF" opacity="0.4" />
-    <circle cx="44" cy="44" r="8" fill="#FFFFFF" opacity="0.4" />
-  </svg>
-);
-
-export default function ServicesPage() {
-  const services = [
-    {
-      icon: AIIcon,
-      title: "AI Development",
-      description: "Custom AI solutions including machine learning models, natural language processing, and computer vision applications.",
-      features: [
-        "Machine Learning Models",
-        "Natural Language Processing", 
-        "Computer Vision",
-        "Predictive Analytics",
-        "AI Integration & APIs",
-        "Custom AI Training"
-      ],
-      technologies: ["TensorFlow", "PyTorch", "OpenAI", "Hugging Face", "scikit-learn"],
-      pricing: "Starting from $15,000"
+export function Services() {
+  const { data: services, isLoading } = useQuery<Service[]>({
+    queryKey: ["services"],
+    queryFn: async () => {
+      const response = await fetch("/api/services");
+      if (!response.ok) return getDefaultServices();
+      const data = await response.json();
+      return data.length > 0 ? data : getDefaultServices();
     },
-    {
-      icon: MobileIcon,
-      title: "Mobile App Development",
-      description: "Native and cross-platform mobile applications with seamless user experiences and robust functionality.",
-      features: [
-        "iOS & Android Development",
-        "React Native & Flutter",
-        "UI/UX Design", 
-        "App Store Optimization",
-        "Push Notifications",
-        "In-App Purchases"
-      ],
-      technologies: ["React Native", "Flutter", "Swift", "Kotlin", "Firebase"],
-      pricing: "Starting from $12,000"
-    },
-    {
-      icon: WebIcon,
-      title: "Web Development",
-      description: "Modern, responsive web applications built with the latest technologies and best practices.",
-      features: [
-        "React & Next.js",
-        "Node.js & Python",
-        "Progressive Web Apps",
-        "E-commerce Solutions",
-        "API Development",
-        "Database Design"
-      ],
-      technologies: ["React", "Next.js", "Node.js", "TypeScript", "PostgreSQL"],
-      pricing: "Starting from $8,000"
-    },
-    {
-      icon: CloudIcon,
-      title: "Cloud Solutions",
-      description: "Scalable cloud infrastructure and deployment solutions for optimal performance and reliability.",
-      features: [
-        "AWS & Azure",
-        "DevOps & CI/CD",
-        "Microservices",
-        "Cloud Migration",
-        "Container Orchestration",
-        "Auto-scaling Infrastructure"
-      ],
-      technologies: ["AWS", "Azure", "Docker", "Kubernetes", "Terraform"],
-      pricing: "Starting from $10,000"
-    },
-    {
-      icon: AnalyticsIcon,
-      title: "Data Analytics",
-      description: "Transform your data into actionable insights with advanced analytics and visualization tools.",
-      features: [
-        "Business Intelligence",
-        "Data Visualization",
-        "Real-time Analytics",
-        "Custom Dashboards",
-        "Data Pipeline Design",
-        "Predictive Modeling"
-      ],
-      technologies: ["Tableau", "Power BI", "Python", "R", "Apache Spark"],
-      pricing: "Starting from $7,000"
-    },
-    {
-      icon: TransformationIcon,
-      title: "Digital Transformation",
-      description: "Complete digital transformation services to modernize your business processes and technology stack.",
-      features: [
-        "Legacy System Modernization",
-        "Process Automation",
-        "Digital Strategy",
-        "Change Management",
-        "System Integration",
-        "Performance Optimization"
-      ],
-      technologies: ["RPA Tools", "API Gateway", "Microservices", "Cloud Native"],
-      pricing: "Starting from $20,000"
-    }
-  ];
+  });
+
+  function getDefaultServices(): Service[] {
+    return [
+      {
+        id: "1",
+        title: "AI-Powered Web Applications",
+        description: "Custom web applications integrated with artificial intelligence to automate processes and enhance user experiences.",
+        features: [
+          "Machine Learning Integration",
+          "Natural Language Processing",
+          "Predictive Analytics",
+          "Automated Workflows",
+          "Real-time Data Processing",
+          "Custom AI Models"
+        ],
+        technologies: ["React", "Python", "TensorFlow", "Node.js", "PostgreSQL"],
+        price: "$15,000 - $50,000",
+        duration: "3-6 months",
+        isActive: true,
+        category: "AI Development",
+        icon: "🤖"
+      },
+      {
+        id: "2", 
+        title: "Mobile App Development",
+        description: "Native and cross-platform mobile applications with modern UI/UX design and robust backend integration.",
+        features: [
+          "iOS & Android Development",
+          "Cross-platform Solutions",
+          "Push Notifications",
+          "Offline Functionality",
+          "App Store Optimization",
+          "Backend Integration"
+        ],
+        technologies: ["React Native", "Flutter", "Swift", "Kotlin", "Firebase"],
+        price: "$10,000 - $35,000",
+        duration: "2-4 months",
+        isActive: true,
+        category: "Mobile Development",
+        icon: "📱"
+      },
+      {
+        id: "3",
+        title: "Full-Stack Web Development",
+        description: "Complete web solutions from frontend to backend with modern frameworks and scalable architecture.",
+        features: [
+          "Responsive Web Design",
+          "RESTful API Development",
+          "Database Design & Optimization",
+          "Cloud Deployment",
+          "Security Implementation",
+          "Performance Optimization"
+        ],
+        technologies: ["React", "Node.js", "Express", "PostgreSQL", "AWS"],
+        price: "$8,000 - $25,000",
+        duration: "2-3 months",
+        isActive: true,
+        category: "Web Development",
+        icon: "🌐"
+      },
+      {
+        id: "4",
+        title: "Digital Transformation Consulting",
+        description: "Strategic guidance to modernize your business processes with digital solutions and AI automation.",
+        features: [
+          "Process Analysis & Optimization",
+          "Technology Strategy",
+          "Digital Roadmap Creation",
+          "Legacy System Migration",
+          "Change Management",
+          "Training & Support"
+        ],
+        technologies: ["Various", "Custom Solutions", "Cloud Platforms"],
+        price: "$5,000 - $20,000",
+        duration: "1-3 months",
+        isActive: true,
+        category: "Consulting",
+        icon: "🚀"
+      },
+      {
+        id: "5",
+        title: "E-commerce Solutions",
+        description: "Complete online store development with payment integration, inventory management, and admin panels.",
+        features: [
+          "Custom E-commerce Platform",
+          "Payment Gateway Integration",
+          "Inventory Management",
+          "Order Tracking System",
+          "Customer Analytics",
+          "Mobile-Responsive Design"
+        ],
+        technologies: ["React", "Node.js", "Stripe", "PayPal", "MongoDB"],
+        price: "$12,000 - $40,000",
+        duration: "3-5 months",
+        isActive: true,
+        category: "E-commerce",
+        icon: "🛒"
+      },
+      {
+        id: "6",
+        title: "API Development & Integration",
+        description: "Robust API development and third-party service integrations for seamless data exchange.",
+        features: [
+          "RESTful API Design",
+          "GraphQL Implementation",
+          "Third-party Integrations",
+          "API Documentation",
+          "Rate Limiting & Security",
+          "Microservices Architecture"
+        ],
+        technologies: ["Node.js", "Express", "GraphQL", "Docker", "Kubernetes"],
+        price: "$3,000 - $15,000",
+        duration: "1-2 months",
+        isActive: true,
+        category: "Backend Development",
+        icon: "🔗"
+      }
+    ];
+  }
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-nexus-bg">
+        <div className="container mx-auto px-4 py-8">
+          <div className="animate-pulse space-y-8">
+            <div className="h-12 bg-nexus-surface rounded w-1/2"></div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="h-96 bg-nexus-surface rounded"></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const serviceList = services || getDefaultServices();
+  const categories = Array.from(new Set(serviceList.map(service => service.category)));
 
   return (
-    <div className="bg-nexus-bg text-nexus-text font-inter overflow-x-hidden">
+    <>
       <Helmet>
-        <title>Our Services - Nexus App Developers | AI, Mobile, Web & Cloud Development</title>
-        <meta name="description" content="Comprehensive software development services including AI solutions, mobile apps, web development, cloud infrastructure, data analytics, and digital transformation. Get expert development today." />
-        <meta name="keywords" content="AI development services, mobile app development, web development, cloud solutions, data analytics, digital transformation, custom software development" />
-        <meta property="og:title" content="Professional Software Development Services - Nexus App Developers" />
-        <meta property="og:description" content="Expert AI, mobile, web, and cloud development services. Transform your business with our cutting-edge technology solutions." />
+        <title>Our Services - Nexus App Developers | AI & Software Development</title>
+        <meta 
+          name="description" 
+          content="Explore our comprehensive software development services including AI-powered web apps, mobile development, full-stack solutions, and digital transformation consulting." 
+        />
+        <meta property="og:title" content="Software Development Services - AI, Mobile, Web Solutions" />
+        <meta property="og:description" content="Professional software development services: AI integration, mobile apps, web development, e-commerce solutions, and digital transformation consulting." />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="/services" />
       </Helmet>
 
-      <Navigation />
-      
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-nexus-bg relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center text-nexus-primary hover:text-nexus-primary-light mb-8 transition-colors">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Home
-          </Link>
-          
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-nexus-text">
-              Our <span className="gradient-text">Services</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-nexus-text-light max-w-4xl mx-auto">
-              Comprehensive software development services powered by AI and modern technologies to help your business thrive in the digital age.
-            </p>
+      <div className="min-h-screen bg-nexus-bg">
+        {/* Hero Section */}
+        <section className="py-20 lg:py-32">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto text-center">
+              <h1 className="text-4xl md:text-6xl font-bold text-nexus-text mb-6">
+                Our Services
+              </h1>
+              <p className="text-xl text-nexus-text-secondary leading-relaxed mb-8">
+                From AI-powered applications to mobile development, we offer comprehensive software solutions 
+                that transform your business ideas into digital reality.
+              </p>
+              <Link href="/contact">
+                <Button size="lg" className="bg-nexus-primary hover:bg-nexus-primary-dark text-white">
+                  Get Started Today
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Services Grid */}
-      <section className="py-20 bg-nexus-surface">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {services.map((service, index) => {
-              const IconComponent = service.icon;
-              return (
-                <div key={index} className="service-card neumorphism p-8 rounded-2xl">
-                  <div className="flex items-start gap-6 mb-6">
-                    <div className="w-16 h-16 icon-container-3d rounded-xl flex items-center justify-center flex-shrink-0">
-                      <IconComponent />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-2xl font-bold mb-3 text-nexus-text">{service.title}</h3>
-                      <p className="text-nexus-text-light">{service.description}</p>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-6">
-                    <div>
-                      <h4 className="font-semibold text-nexus-text mb-3">Key Features:</h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {service.features.map((feature, featureIndex) => (
-                          <div key={featureIndex} className="flex items-center">
-                            <CheckCircle className="w-4 h-4 text-nexus-primary mr-2 flex-shrink-0" />
-                            <span className="text-sm text-nexus-text-light">{feature}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    <div>
-                      <h4 className="font-semibold text-nexus-text mb-3">Technologies:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {service.technologies.map((tech, techIndex) => (
-                          <span key={techIndex} className="bg-nexus-primary/10 text-nexus-primary px-3 py-1 rounded-full text-xs">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    <div className="flex justify-between items-center pt-4 border-t border-nexus-border/50">
-                      <div>
-                        <span className="text-sm text-nexus-text-light">Pricing</span>
-                        <div className="text-lg font-bold text-nexus-primary">{service.pricing}</div>
-                      </div>
-                      <Link 
-                        href="/contact" 
-                        className="inline-flex items-center bg-nexus-primary text-white px-4 py-2 rounded-lg hover:bg-nexus-primary-light transition-colors"
-                      >
-                        Get Quote
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="py-20 bg-nexus-bg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-nexus-text">
-              Our Development <span className="gradient-text">Process</span>
-            </h2>
-            <p className="text-lg text-nexus-text-light max-w-3xl mx-auto">
-              We follow a proven methodology to ensure successful project delivery and client satisfaction.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                step: "01",
-                title: "Discovery & Planning",
-                description: "We analyze your requirements, define project scope, and create a detailed roadmap."
-              },
-              {
-                step: "02", 
-                title: "Design & Prototyping",
-                description: "Our team creates wireframes, mockups, and interactive prototypes for validation."
-              },
-              {
-                step: "03",
-                title: "Development & Testing",
-                description: "Agile development with continuous testing and quality assurance throughout."
-              },
-              {
-                step: "04",
-                title: "Deployment & Support",
-                description: "Seamless deployment with ongoing maintenance and support services."
-              }
-            ].map((step, index) => (
-              <div key={index} className="text-center">
-                <div className="w-16 h-16 bg-nexus-primary text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">
-                  {step.step}
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-nexus-text">{step.title}</h3>
-                <p className="text-nexus-text-light text-sm">{step.description}</p>
+        {/* Services by Category */}
+        {categories.map((category) => (
+          <section key={category} className="py-16">
+            <div className="container mx-auto px-4">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl md:text-4xl font-bold text-nexus-text mb-4">
+                  {category}
+                </h2>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-nexus-surface">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-nexus-text">
-            Ready to Start Your Project?
-          </h2>
-          <p className="text-lg text-nexus-text-light mb-8">
-            Let's discuss how we can help transform your ideas into powerful digital solutions.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/contact" 
-              className="bg-nexus-primary text-white px-8 py-3 rounded-lg hover:bg-nexus-primary-light transition-colors inline-flex items-center justify-center"
-            >
-              Get Free Consultation
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Link>
-            <Link 
-              href="/about" 
-              className="border border-nexus-primary text-nexus-primary px-8 py-3 rounded-lg hover:bg-nexus-primary/10 transition-colors"
-            >
-              Learn More About Us
-            </Link>
-          </div>
-        </div>
-      </section>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {serviceList
+                  .filter(service => service.category === category)
+                  .map((service) => (
+                    <Card key={service.id} className="bg-nexus-surface border-nexus-border shadow-nexus hover:shadow-nexus-lg transition-all duration-300 h-full">
+                      <CardHeader className="pb-4">
+                        <div className="text-center mb-4">
+                          <div className="text-4xl mb-3">{service.icon}</div>
+                          <CardTitle className="text-2xl text-nexus-text mb-2">
+                            {service.title}
+                          </CardTitle>
+                          <p className="text-nexus-text-secondary">
+                            {service.description}
+                          </p>
+                        </div>
+                      </CardHeader>
+                      
+                      <CardContent className="space-y-6">
+                        {/* Features */}
+                        <div>
+                          <h4 className="font-semibold text-nexus-text mb-3">What's Included:</h4>
+                          <ul className="space-y-2">
+                            {service.features.map((feature, index) => (
+                              <li key={index} className="flex items-center text-sm text-nexus-text-secondary">
+                                <Check className="h-4 w-4 text-nexus-primary mr-2 flex-shrink-0" />
+                                {feature}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
 
-      <Footer />
-    </div>
+                        {/* Technologies */}
+                        <div>
+                          <h4 className="font-semibold text-nexus-text mb-3">Technologies:</h4>
+                          <div className="flex flex-wrap gap-2">
+                            {service.technologies.map((tech, index) => (
+                              <Badge key={index} variant="secondary" className="text-xs">
+                                {tech}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Pricing & Duration */}
+                        <div className="border-t border-nexus-border pt-4">
+                          <div className="flex justify-between items-center mb-4">
+                            <div>
+                              <p className="text-sm text-nexus-text-secondary">Starting from</p>
+                              <p className="text-lg font-bold text-nexus-primary">{service.price}</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-sm text-nexus-text-secondary">Timeline</p>
+                              <p className="text-sm font-medium text-nexus-text">{service.duration}</p>
+                            </div>
+                          </div>
+                          
+                          <Link href="/contact">
+                            <Button className="w-full bg-nexus-primary hover:bg-nexus-primary-dark text-white">
+                              Get Quote
+                            </Button>
+                          </Link>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+              </div>
+            </div>
+          </section>
+        ))}
+
+        {/* CTA Section */}
+        <section className="py-16 bg-nexus-surface/30">
+          <div className="container mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-3xl md:text-4xl font-bold text-nexus-text mb-4">
+                Ready to Start Your Project?
+              </h2>
+              <p className="text-xl text-nexus-text-secondary mb-8 max-w-3xl mx-auto">
+                Let's discuss your requirements and create a custom solution that perfectly fits your business needs.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href="/contact">
+                  <Button size="lg" className="bg-nexus-primary hover:bg-nexus-primary-dark text-white">
+                    Get Free Consultation
+                  </Button>
+                </Link>
+                <Link href="/portfolio">
+                  <Button size="lg" variant="outline" className="border-nexus-border text-nexus-text hover:bg-nexus-surface">
+                    View Our Work
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

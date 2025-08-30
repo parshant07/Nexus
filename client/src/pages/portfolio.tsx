@@ -1,355 +1,397 @@
-import { Navigation } from "@/components/navigation";
-import { Footer } from "@/components/footer";
+import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
-import { ArrowLeft, ExternalLink, Github, Calendar, Users, Award } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ExternalLink, Github, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
-export default function PortfolioPage() {
-  const projects = [
-    {
-      id: 1,
-      title: "EcoTrack - Sustainability Platform",
-      category: "AI & Web Development",
-      description: "A comprehensive platform helping businesses track and reduce their carbon footprint using AI-powered analytics and predictive modeling.",
-      image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      technologies: ["React", "Python", "TensorFlow", "AWS", "PostgreSQL"],
-      features: [
-        "Real-time carbon footprint tracking",
-        "AI-powered sustainability recommendations", 
-        "Custom reporting dashboards",
-        "API integrations with IoT sensors"
-      ],
-      results: {
-        improvement: "45% reduction in carbon emissions",
-        users: "10,000+ active users",
-        satisfaction: "98% client satisfaction"
-      },
-      duration: "6 months",
-      team: "8 developers",
-      year: "2024"
-    },
-    {
-      id: 2,
-      title: "MediConnect - Telemedicine App",
-      category: "Mobile Development",
-      description: "A secure telemedicine platform connecting patients with healthcare providers through video consultations and digital health records.",
-      image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      technologies: ["React Native", "Node.js", "MongoDB", "WebRTC", "Firebase"],
-      features: [
-        "HIPAA-compliant video consultations",
-        "Electronic health records management",
-        "Prescription management system",
-        "Multi-platform support (iOS/Android)"
-      ],
-      results: {
-        improvement: "60% faster patient consultations",
-        users: "25,000+ registered users",
-        satisfaction: "96% provider satisfaction"
-      },
-      duration: "8 months",
-      team: "12 developers",
-      year: "2024"
-    },
-    {
-      id: 3,
-      title: "FinanceAI - Investment Analytics",
-      category: "AI & Data Analytics",
-      description: "Advanced investment analytics platform using machine learning to provide personalized portfolio recommendations and risk assessments.",
-      image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      technologies: ["Python", "React", "scikit-learn", "D3.js", "Redis"],
-      features: [
-        "AI-powered portfolio optimization",
-        "Real-time market data analysis",
-        "Risk assessment algorithms",
-        "Interactive data visualizations"
-      ],
-      results: {
-        improvement: "35% better investment returns",
-        users: "5,000+ investors",
-        satisfaction: "94% user satisfaction"
-      },
-      duration: "10 months",
-      team: "15 developers",
-      year: "2023"
-    },
-    {
-      id: 4,
-      title: "SmartRetail - E-commerce Platform",
-      category: "Web & Cloud Development", 
-      description: "Next-generation e-commerce platform with AI-powered product recommendations and automated inventory management.",
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      technologies: ["Next.js", "Stripe", "AWS", "Docker", "Elasticsearch"],
-      features: [
-        "AI product recommendation engine",
-        "Automated inventory management",
-        "Multi-vendor marketplace support",
-        "Advanced analytics dashboard"
-      ],
-      results: {
-        improvement: "250% increase in sales",
-        users: "50,000+ customers",
-        satisfaction: "99% uptime"
-      },
-      duration: "12 months",
-      team: "20 developers",
-      year: "2023"
-    },
-    {
-      id: 5,
-      title: "EduLearn - Learning Management System",
-      category: "Digital Transformation",
-      description: "Comprehensive learning management system with adaptive learning algorithms and real-time collaboration tools.",
-      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      technologies: ["Vue.js", "Laravel", "MySQL", "Socket.io", "AWS"],
-      features: [
-        "Adaptive learning pathways",
-        "Real-time collaboration tools",
-        "Automated grading system",
-        "Mobile-responsive design"
-      ],
-      results: {
-        improvement: "40% better learning outcomes",
-        users: "15,000+ students",
-        satisfaction: "97% instructor satisfaction"
-      },
-      duration: "7 months", 
-      team: "10 developers",
-      year: "2023"
-    },
-    {
-      id: 6,
-      title: "CloudOps - DevOps Automation",
-      category: "Cloud Solutions",
-      description: "Automated DevOps platform streamlining deployment pipelines and infrastructure management across multiple cloud providers.",
-      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      technologies: ["Kubernetes", "Terraform", "Jenkins", "Grafana", "Prometheus"],
-      features: [
-        "Multi-cloud deployment automation",
-        "Real-time monitoring & alerting",
-        "Automated scaling & optimization",
-        "Security compliance automation"
-      ],
-      results: {
-        improvement: "70% faster deployment cycles",
-        users: "100+ development teams",
-        satisfaction: "95% reliability"
-      },
-      duration: "9 months",
-      team: "18 developers",
-      year: "2022"
-    }
-  ];
+interface PortfolioProject {
+  id: string;
+  title: string;
+  description: string;
+  longDescription: string;
+  technologies: string[];
+  category: string;
+  image?: string;
+  demoUrl?: string;
+  codeUrl?: string;
+  client: string;
+  completedDate: string;
+  duration: string;
+  teamSize: number;
+  results: {
+    metric: string;
+    value: string;
+  }[];
+  testimonial?: {
+    text: string;
+    author: string;
+    role: string;
+    company: string;
+  };
+  order: number;
+}
 
-  const categories = ["All", "AI & Web Development", "Mobile Development", "AI & Data Analytics", "Web & Cloud Development", "Digital Transformation", "Cloud Solutions"];
+export function Portfolio() {
+  const { data: projects, isLoading } = useQuery<PortfolioProject[]>({
+    queryKey: ["portfolio"],
+    queryFn: async () => {
+      const response = await fetch("/api/portfolio");
+      if (!response.ok) return getDefaultProjects();
+      const data = await response.json();
+      return data.length > 0 ? data : getDefaultProjects();
+    },
+  });
+
+  function getDefaultProjects(): PortfolioProject[] {
+    return [
+      {
+        id: "1",
+        title: "AI-Powered E-commerce Platform",
+        description: "A comprehensive e-commerce solution with AI-driven product recommendations and inventory management.",
+        longDescription: "Developed a full-scale e-commerce platform featuring machine learning algorithms for personalized product recommendations, automated inventory forecasting, and intelligent pricing optimization. The platform handles over 10,000 products and serves thousands of daily users.",
+        technologies: ["React", "Node.js", "Python", "TensorFlow", "PostgreSQL", "AWS", "Stripe"],
+        category: "E-commerce & AI",
+        client: "TechShop Inc.",
+        completedDate: "2024",
+        duration: "4 months",
+        teamSize: 5,
+        results: [
+          { metric: "Conversion Rate Increase", value: "45%" },
+          { metric: "Customer Satisfaction", value: "98%" },
+          { metric: "Revenue Growth", value: "60%" }
+        ],
+        testimonial: {
+          text: "Nexus App Developers transformed our business with their AI-powered e-commerce solution. The results exceeded our expectations!",
+          author: "Sarah Johnson",
+          role: "CEO",
+          company: "TechShop Inc."
+        },
+        order: 1
+      },
+      {
+        id: "2",
+        title: "Healthcare Management System",
+        description: "A secure patient management system with telemedicine capabilities and AI-assisted diagnostics.",
+        longDescription: "Built a comprehensive healthcare management platform that streamlines patient records, enables secure telemedicine consultations, and incorporates AI for preliminary diagnostic assistance. The system ensures HIPAA compliance and integrates with existing hospital infrastructure.",
+        technologies: ["React", "Node.js", "MongoDB", "WebRTC", "Python", "Docker", "AWS"],
+        category: "Healthcare Technology",
+        client: "MediCare Solutions",
+        completedDate: "2023",
+        duration: "6 months",
+        teamSize: 6,
+        results: [
+          { metric: "Patient Processing Time", value: "-70%" },
+          { metric: "Doctor Efficiency", value: "+80%" },
+          { metric: "System Uptime", value: "99.9%" }
+        ],
+        testimonial: {
+          text: "The healthcare system revolutionized our operations. Our doctors can now focus more on patient care rather than paperwork.",
+          author: "Dr. Michael Chen",
+          role: "Chief Medical Officer",
+          company: "MediCare Solutions"
+        },
+        order: 2
+      },
+      {
+        id: "3",
+        title: "Smart Logistics Mobile App",
+        description: "A mobile application for real-time package tracking with route optimization and delivery analytics.",
+        longDescription: "Created a comprehensive logistics mobile app that provides real-time package tracking, AI-powered route optimization, and advanced analytics for delivery performance. The app serves both delivery personnel and customers with seamless tracking capabilities.",
+        technologies: ["React Native", "Node.js", "Express", "MongoDB", "Google Maps API", "Firebase"],
+        category: "Mobile Development",
+        client: "SwiftLogistics",
+        completedDate: "2024",
+        duration: "3 months",
+        teamSize: 4,
+        results: [
+          { metric: "Delivery Time Reduction", value: "35%" },
+          { metric: "Customer Satisfaction", value: "95%" },
+          { metric: "Operational Efficiency", value: "+50%" }
+        ],
+        testimonial: {
+          text: "The mobile app transformed our delivery operations. Both our drivers and customers love the real-time tracking features.",
+          author: "Lisa Rodriguez",
+          role: "Operations Manager",
+          company: "SwiftLogistics"
+        },
+        order: 3
+      },
+      {
+        id: "4",
+        title: "Financial Analytics Dashboard",
+        description: "A comprehensive dashboard for financial data visualization with predictive analytics and reporting.",
+        longDescription: "Developed an advanced financial analytics platform that aggregates data from multiple sources, provides interactive visualizations, and uses machine learning for predictive financial modeling. The dashboard serves C-level executives with actionable insights.",
+        technologies: ["React", "D3.js", "Python", "Pandas", "PostgreSQL", "Redis", "Docker"],
+        category: "FinTech",
+        client: "FinanceFirst Corp",
+        completedDate: "2023",
+        duration: "5 months",
+        teamSize: 5,
+        results: [
+          { metric: "Decision Making Speed", value: "+75%" },
+          { metric: "Forecast Accuracy", value: "92%" },
+          { metric: "Cost Savings", value: "$2M+" }
+        ],
+        testimonial: {
+          text: "The analytics dashboard gives us unprecedented visibility into our financial performance. It's become essential to our decision-making process.",
+          author: "Robert Kim",
+          role: "CFO",
+          company: "FinanceFirst Corp"
+        },
+        order: 4
+      },
+      {
+        id: "5",
+        title: "EdTech Learning Platform",
+        description: "An interactive learning platform with AI-powered personalized curriculum and progress tracking.",
+        longDescription: "Built a modern educational technology platform that delivers personalized learning experiences through AI-driven curriculum adaptation, interactive assessments, and comprehensive progress tracking for both students and educators.",
+        technologies: ["React", "Node.js", "Express", "MongoDB", "Python", "Machine Learning", "WebRTC"],
+        category: "Education Technology",
+        client: "EduFuture Academy",
+        completedDate: "2024",
+        duration: "4 months",
+        teamSize: 6,
+        results: [
+          { metric: "Student Engagement", value: "+85%" },
+          { metric: "Learning Outcomes", value: "+65%" },
+          { metric: "Teacher Productivity", value: "+40%" }
+        ],
+        testimonial: {
+          text: "This platform has revolutionized how we deliver education. Students are more engaged and learning outcomes have improved dramatically.",
+          author: "Emma Thompson",
+          role: "Academic Director",
+          company: "EduFuture Academy"
+        },
+        order: 5
+      },
+      {
+        id: "6",
+        title: "Smart IoT Home Automation",
+        description: "A comprehensive IoT platform for smart home automation with mobile app and voice control integration.",
+        longDescription: "Designed and developed a complete IoT ecosystem for smart home automation, including hardware integration, mobile applications, cloud infrastructure, and AI-powered automation rules. The system supports voice control and learns user preferences over time.",
+        technologies: ["React Native", "Node.js", "MQTT", "Arduino", "AWS IoT", "Alexa Skills", "Python"],
+        category: "IoT & Smart Systems",
+        client: "SmartHome Innovations",
+        completedDate: "2023",
+        duration: "5 months",
+        teamSize: 7,
+        results: [
+          { metric: "Energy Savings", value: "40%" },
+          { metric: "User Satisfaction", value: "96%" },
+          { metric: "System Reliability", value: "99.5%" }
+        ],
+        testimonial: {
+          text: "The IoT platform exceeded our expectations. Our customers love the seamless automation and energy savings they're experiencing.",
+          author: "David Wong",
+          role: "Product Manager",
+          company: "SmartHome Innovations"
+        },
+        order: 6
+      }
+    ];
+  }
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-nexus-bg">
+        <div className="container mx-auto px-4 py-8">
+          <div className="animate-pulse space-y-8">
+            <div className="h-12 bg-nexus-surface rounded w-1/2"></div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-96 bg-nexus-surface rounded"></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const projectList = projects || getDefaultProjects();
+  const categories = Array.from(new Set(projectList.map(project => project.category)));
 
   return (
-    <div className="bg-nexus-bg text-nexus-text font-inter overflow-x-hidden">
+    <>
       <Helmet>
-        <title>Portfolio - Nexus App Developers | Our Success Stories & Project Showcase</title>
-        <meta name="description" content="Explore our portfolio of successful AI, mobile, web, and cloud development projects. See real results from our custom software solutions and digital transformation initiatives." />
-        <meta name="keywords" content="software development portfolio, AI projects, mobile app portfolio, web development showcase, cloud solutions case studies, digital transformation examples" />
-        <meta property="og:title" content="Portfolio & Case Studies - Nexus App Developers" />
-        <meta property="og:description" content="Discover our successful software development projects with real results and client testimonials." />
+        <title>Our Portfolio - Nexus App Developers | Software Development Projects</title>
+        <meta 
+          name="description" 
+          content="Explore our portfolio of successful software development projects including AI-powered applications, mobile apps, e-commerce platforms, and IoT solutions." 
+        />
+        <meta property="og:title" content="Software Development Portfolio - Nexus App Developers" />
+        <meta property="og:description" content="View our successful projects: AI e-commerce platforms, healthcare systems, mobile apps, financial dashboards, and IoT solutions with proven results." />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="/portfolio" />
       </Helmet>
 
-      <Navigation />
-      
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-nexus-bg relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center text-nexus-primary hover:text-nexus-primary-light mb-8 transition-colors">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Home
-          </Link>
-          
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-nexus-text">
-              Our <span className="gradient-text">Portfolio</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-nexus-text-light max-w-4xl mx-auto">
-              Explore our successful projects and see how we've helped businesses transform through innovative technology solutions.
-            </p>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-nexus-primary mb-2">200+</div>
-              <div className="text-nexus-text-light">Projects Completed</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-nexus-primary mb-2">50+</div>
-              <div className="text-nexus-text-light">Happy Clients</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-nexus-primary mb-2">98%</div>
-              <div className="text-nexus-text-light">Success Rate</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-nexus-primary mb-2">15+</div>
-              <div className="text-nexus-text-light">Industries Served</div>
+      <div className="min-h-screen bg-nexus-bg">
+        {/* Hero Section */}
+        <section className="py-20 lg:py-32">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto text-center">
+              <h1 className="text-4xl md:text-6xl font-bold text-nexus-text mb-6">
+                Our Portfolio
+              </h1>
+              <p className="text-xl text-nexus-text-secondary leading-relaxed mb-8">
+                Discover our successful projects and the impact we've made for clients across various industries. 
+                From AI-powered solutions to mobile applications, see how we transform ideas into reality.
+              </p>
+              <Link href="/contact">
+                <Button size="lg" className="bg-nexus-primary hover:bg-nexus-primary-dark text-white">
+                  Start Your Project
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Filter Categories */}
-      <section className="py-8 bg-nexus-surface border-b border-nexus-border/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap justify-center gap-4">
-            {categories.map((category, index) => (
-              <button 
-                key={index}
-                className={`px-4 py-2 rounded-full text-sm transition-colors ${
-                  index === 0 
-                    ? 'bg-nexus-primary text-white' 
-                    : 'bg-nexus-bg text-nexus-text-light hover:bg-nexus-primary/10 hover:text-nexus-primary'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Grid */}
-      <section className="py-20 bg-nexus-bg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {projects.map((project) => (
-              <article key={project.id} className="neumorphism rounded-2xl overflow-hidden group hover:shadow-2xl transition-all duration-300">
-                <div className="aspect-video bg-nexus-surface relative overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-nexus-primary text-white px-3 py-1 rounded-full text-xs font-semibold">
-                      {project.category}
-                    </span>
-                  </div>
-                </div>
-                
-                <div className="p-8">
-                  <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-2xl font-bold text-nexus-text group-hover:text-nexus-primary transition-colors">
-                      {project.title}
-                    </h3>
-                    <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button className="w-8 h-8 bg-nexus-primary text-white rounded-lg flex items-center justify-center hover:bg-nexus-primary-light transition-colors">
-                        <ExternalLink className="w-4 h-4" />
-                      </button>
-                      <button className="w-8 h-8 bg-nexus-surface text-nexus-text rounded-lg flex items-center justify-center hover:bg-nexus-primary/10 transition-colors">
-                        <Github className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                  
-                  <p className="text-nexus-text-light mb-6 leading-relaxed">
-                    {project.description}
-                  </p>
-                  
-                  {/* Project Meta */}
-                  <div className="grid grid-cols-3 gap-4 mb-6 p-4 bg-nexus-surface/50 rounded-lg">
-                    <div className="text-center">
-                      <Calendar className="w-4 h-4 text-nexus-primary mx-auto mb-1" />
-                      <div className="text-xs text-nexus-text-light">Duration</div>
-                      <div className="font-semibold text-nexus-text text-sm">{project.duration}</div>
-                    </div>
-                    <div className="text-center">
-                      <Users className="w-4 h-4 text-nexus-primary mx-auto mb-1" />
-                      <div className="text-xs text-nexus-text-light">Team Size</div>
-                      <div className="font-semibold text-nexus-text text-sm">{project.team}</div>
-                    </div>
-                    <div className="text-center">
-                      <Award className="w-4 h-4 text-nexus-primary mx-auto mb-1" />
-                      <div className="text-xs text-nexus-text-light">Year</div>
-                      <div className="font-semibold text-nexus-text text-sm">{project.year}</div>
-                    </div>
-                  </div>
-                  
-                  {/* Technologies */}
-                  <div className="mb-6">
-                    <h4 className="font-semibold text-nexus-text mb-3">Technologies Used:</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech, techIndex) => (
-                        <span key={techIndex} className="bg-nexus-primary/10 text-nexus-primary px-3 py-1 rounded-full text-xs">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  {/* Key Features */}
-                  <div className="mb-6">
-                    <h4 className="font-semibold text-nexus-text mb-3">Key Features:</h4>
-                    <ul className="space-y-1">
-                      {project.features.map((feature, featureIndex) => (
-                        <li key={featureIndex} className="text-sm text-nexus-text-light flex items-center">
-                          <div className="w-1.5 h-1.5 bg-nexus-primary rounded-full mr-3"></div>
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  
-                  {/* Results */}
-                  <div className="border-t border-nexus-border/50 pt-6">
-                    <h4 className="font-semibold text-nexus-text mb-3">Project Results:</h4>
-                    <div className="grid grid-cols-1 gap-3">
-                      <div className="flex justify-between">
-                        <span className="text-sm text-nexus-text-light">Performance Improvement:</span>
-                        <span className="text-sm font-semibold text-nexus-primary">{project.results.improvement}</span>
+        {/* Portfolio Projects */}
+        <section className="py-16">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+              {projectList
+                .sort((a, b) => a.order - b.order)
+                .map((project, index) => (
+                  <Card key={project.id} className="bg-nexus-surface border-nexus-border shadow-nexus hover:shadow-nexus-lg transition-all duration-300">
+                    <CardHeader className="pb-4">
+                      <div className="flex items-start justify-between mb-4">
+                        <Badge variant="secondary" className="text-xs">
+                          {project.category}
+                        </Badge>
+                        <div className="text-sm text-nexus-text-secondary">
+                          {project.completedDate}
+                        </div>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-sm text-nexus-text-light">User Base:</span>
-                        <span className="text-sm font-semibold text-nexus-primary">{project.results.users}</span>
+                      
+                      <CardTitle className="text-2xl text-nexus-text mb-3">
+                        {project.title}
+                      </CardTitle>
+                      
+                      <p className="text-nexus-text-secondary mb-4">
+                        {project.description}
+                      </p>
+                      
+                      <p className="text-sm text-nexus-text leading-relaxed">
+                        {project.longDescription}
+                      </p>
+                    </CardHeader>
+                    
+                    <CardContent className="space-y-6">
+                      {/* Project Details */}
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                          <p className="text-nexus-text-secondary">Client</p>
+                          <p className="font-medium text-nexus-text">{project.client}</p>
+                        </div>
+                        <div>
+                          <p className="text-nexus-text-secondary">Duration</p>
+                          <p className="font-medium text-nexus-text">{project.duration}</p>
+                        </div>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-sm text-nexus-text-light">Client Satisfaction:</span>
-                        <span className="text-sm font-semibold text-nexus-primary">{project.results.satisfaction}</span>
+
+                      {/* Technologies */}
+                      <div>
+                        <h4 className="font-semibold text-nexus-text mb-2">Technologies Used:</h4>
+                        <div className="flex flex-wrap gap-2">
+                          {project.technologies.map((tech, techIndex) => (
+                            <Badge key={techIndex} variant="outline" className="text-xs">
+                              {tech}
+                            </Badge>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-nexus-surface">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-nexus-text">
-            Ready to Create Your Success Story?
-          </h2>
-          <p className="text-lg text-nexus-text-light mb-8">
-            Let's discuss how we can help transform your business with custom software solutions.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/contact" 
-              className="bg-nexus-primary text-white px-8 py-3 rounded-lg hover:bg-nexus-primary-light transition-colors inline-flex items-center justify-center"
-            >
-              Start Your Project
-              <ExternalLink className="w-5 h-5 ml-2" />
-            </Link>
-            <Link 
-              href="/services" 
-              className="border border-nexus-primary text-nexus-primary px-8 py-3 rounded-lg hover:bg-nexus-primary/10 transition-colors"
-            >
-              View Our Services
-            </Link>
-          </div>
-        </div>
-      </section>
+                      {/* Results */}
+                      <div>
+                        <h4 className="font-semibold text-nexus-text mb-3">Project Results:</h4>
+                        <div className="grid grid-cols-1 gap-3">
+                          {project.results.map((result, resultIndex) => (
+                            <div key={resultIndex} className="flex justify-between items-center p-3 bg-nexus-bg rounded-lg">
+                              <span className="text-sm text-nexus-text-secondary">{result.metric}</span>
+                              <span className="font-bold text-nexus-primary">{result.value}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
 
-      <Footer />
-    </div>
+                      {/* Testimonial */}
+                      {project.testimonial && (
+                        <div className="bg-nexus-bg p-4 rounded-lg border-l-4 border-nexus-primary">
+                          <p className="text-sm text-nexus-text italic mb-3">
+                            "{project.testimonial.text}"
+                          </p>
+                          <div className="text-xs">
+                            <p className="font-medium text-nexus-text">
+                              {project.testimonial.author}
+                            </p>
+                            <p className="text-nexus-text-secondary">
+                              {project.testimonial.role}, {project.testimonial.company}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Action Buttons */}
+                      <div className="flex gap-3 pt-4 border-t border-nexus-border">
+                        {project.demoUrl && (
+                          <Button variant="outline" size="sm" className="flex-1" asChild>
+                            <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="w-4 h-4 mr-2" />
+                              Live Demo
+                            </a>
+                          </Button>
+                        )}
+                        {project.codeUrl && (
+                          <Button variant="outline" size="sm" className="flex-1" asChild>
+                            <a href={project.codeUrl} target="_blank" rel="noopener noreferrer">
+                              <Github className="w-4 h-4 mr-2" />
+                              View Code
+                            </a>
+                          </Button>
+                        )}
+                        <Link href="/contact">
+                          <Button size="sm" className="bg-nexus-primary hover:bg-nexus-primary-dark text-white">
+                            Similar Project
+                          </Button>
+                        </Link>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-16 bg-nexus-surface/30">
+          <div className="container mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-3xl md:text-4xl font-bold text-nexus-text mb-4">
+                Ready to Create Something Amazing?
+              </h2>
+              <p className="text-xl text-nexus-text-secondary mb-8 max-w-3xl mx-auto">
+                Let's discuss your project and see how we can help you achieve similar success.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href="/contact">
+                  <Button size="lg" className="bg-nexus-primary hover:bg-nexus-primary-dark text-white">
+                    Start Your Project
+                  </Button>
+                </Link>
+                <Link href="/services">
+                  <Button size="lg" variant="outline" className="border-nexus-border text-nexus-text hover:bg-nexus-surface">
+                    View Our Services
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

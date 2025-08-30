@@ -5,7 +5,7 @@ import { Helmet } from "react-helmet-async";
 import { ArrowLeft, MapPin, Phone, Mail, Clock, MessageCircle, Users, Award } from "lucide-react";
 import { Link } from "wouter";
 
-export default function Contact() {
+export function Contact() {
   return (
     <div className="bg-nexus-bg text-nexus-text font-inter overflow-x-hidden">
       <Helmet>

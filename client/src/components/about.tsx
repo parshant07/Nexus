@@ -15,7 +15,7 @@ export function About() {
               Our approach combines technical excellence with creative innovation, ensuring that every project we deliver not only meets but exceeds our clients' expectations. We pride ourselves on our ability to transform complex business requirements into elegant, user-friendly solutions.
             </p>
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-6 mb-8">
               <div className="neumorphism p-4 rounded-xl">
                 <div className="text-2xl font-bold text-nexus-primary mb-2">AI-First</div>
                 <div className="text-sm text-nexus-text-light">Development Approach</div>
@@ -33,6 +33,13 @@ export function About() {
                 <div className="text-sm text-nexus-text-light">Methodology</div>
               </div>
             </div>
+            
+            <a href="/about" className="inline-flex items-center px-6 py-3 text-white bg-nexus-primary hover:bg-nexus-primary-dark rounded-lg transition-colors group">
+              More About Us
+              <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
           </div>
 
           <div className="relative">

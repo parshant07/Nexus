@@ -207,7 +207,7 @@ export function Services() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {services.map((service, index) => {
             const IconComponent = service.icon;
             return (
@@ -225,6 +225,15 @@ export function Services() {
               </div>
             );
           })}
+        </div>
+        
+        <div className="text-center">
+          <a href="/services" className="inline-flex items-center px-8 py-4 text-white bg-nexus-primary hover:bg-nexus-primary-dark rounded-lg transition-colors group text-lg">
+            View All Services
+            <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>

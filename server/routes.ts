@@ -642,6 +642,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ success: false, message: 'Failed to fetch chat messages' });
     }
   });
+  
+  // Get all chat conversations
+  app.get("/api/admin/chatbot", requireAuth, async (req, res) => {
+    try {
+      const conversations = await storage.getChatConversations();
+      res.json(conversations);
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'Failed to fetch chat conversations' });
+    }
+  });
+  
+  // Create chat message (public endpoint for widget)
+  app.post("/api/chat/message", async (req, res) => {
+    try {
+      const { sessionId, message, userInfo } = req.body;
+      const chatMessage = await storage.createChatMessage({
+        sessionId: sessionId || generateSessionId(),
+        message,
+        userInfo: userInfo || null,
+        isBot: false
+      });
+      
+      // Simple auto-response logic
+      const autoResponse = await generateAutoResponse(message);
+      if (autoResponse) {
+        await storage.createChatMessage({
+          sessionId: chatMessage.sessionId,
+          message: autoResponse,
+          userInfo: null,
+          isBot: true
+        });
+      }
+      
+      res.json({ success: true, sessionId: chatMessage.sessionId });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'Failed to send message' });
+    }
+  });
+  
+  // Update chat message status
+  app.put("/api/admin/chat/messages/:id/status", requireAuth, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      const { status } = req.body;
+      
+      const updated = await storage.updateChatMessageStatus(id, status);
+      if (!updated) {
+        return res.status(404).json({ success: false, message: 'Message not found' });
+      }
+      
+      res.json({ success: true, message: 'Message status updated' });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'Failed to update message status' });
+    }
+  });
 
   // ========== ANALYTICS & DASHBOARD ROUTES ==========
   
@@ -714,4 +769,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   const httpServer = createServer(app);
   return httpServer;
+}
+
+// Simple auto-response function
+async function generateAutoResponse(message: string): Promise<string | null> {
+  const lowerMessage = message.toLowerCase();
+  
+  if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+    return "Hello! Welcome to Nexus App Developers. How can I help you today?";
+  }
+  
+  if (lowerMessage.includes('pricing') || lowerMessage.includes('cost')) {
+    return "Our pricing varies based on project scope and requirements. I'd be happy to connect you with our team for a personalized quote. What type of project are you considering?";
+  }
+  
+  if (lowerMessage.includes('services') || lowerMessage.includes('what do you do')) {
+    return "We specialize in AI-native software development, including mobile apps, web applications, cloud solutions, and digital transformation. What specific service interests you?";
+  }
+  
+  if (lowerMessage.includes('contact') || lowerMessage.includes('speak to someone')) {
+    return "I'll connect you with our team right away. You can also reach us directly at hello@nexusappdev.com or +1 (555) 123-4567.";
+  }
+  
+  if (lowerMessage.includes('time') || lowerMessage.includes('how long')) {
+    return "Project timelines depend on complexity. Simple projects take 4-8 weeks, while complex enterprise solutions may take 3-12 months. We'll provide a detailed timeline during consultation.";
+  }
+  
+  return "Thanks for your message! Our team will get back to you shortly. Is there anything specific about our services you'd like to know more about?";
 }
