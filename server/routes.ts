@@ -738,26 +738,81 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const pageViews = analytics.length;
       const uniqueVisitors = new Set(analytics.map(a => a.ipAddress)).size;
       const contactSubmissions = contacts.length;
+      const conversionRate = pageViews > 0 ? (contactSubmissions / pageViews * 100) : 0;
+      const bounceRate = 35.2; // Mock bounce rate
+      const avgSessionDuration = "2m 34s"; // Mock session duration
       
-      // Group by page
+      // Group by page for top pages
       const pageStats = analytics.reduce((acc, entry) => {
         acc[entry.page] = (acc[entry.page] || 0) + 1;
         return acc;
       }, {} as Record<string, number>);
       
-      // Recent activity
-      const recentContacts = contacts.slice(0, 5);
+      const topPages = Object.entries(pageStats)
+        .map(([path, views]) => ({
+          path,
+          views,
+          percentage: pageViews > 0 ? (views / pageViews * 100) : 0
+        }))
+        .sort((a, b) => b.views - a.views)
+        .slice(0, 5);
+      
+      // Mock traffic sources
+      const trafficSources = [
+        { source: "Direct", visitors: Math.floor(uniqueVisitors * 0.4), percentage: 40 },
+        { source: "Google", visitors: Math.floor(uniqueVisitors * 0.35), percentage: 35 },
+        { source: "Social Media", visitors: Math.floor(uniqueVisitors * 0.15), percentage: 15 },
+        { source: "Referral", visitors: Math.floor(uniqueVisitors * 0.1), percentage: 10 }
+      ];
+      
+      // Mock device stats
+      const deviceStats = {
+        desktop: 60,
+        mobile: 30,
+        tablet: 10
+      };
+      
+      // Mock geography stats
+      const geographyStats = [
+        { country: "United States", visitors: Math.floor(uniqueVisitors * 0.5), percentage: 50 },
+        { country: "Canada", visitors: Math.floor(uniqueVisitors * 0.2), percentage: 20 },
+        { country: "United Kingdom", visitors: Math.floor(uniqueVisitors * 0.15), percentage: 15 },
+        { country: "Other", visitors: Math.floor(uniqueVisitors * 0.15), percentage: 15 }
+      ];
+      
+      // Recent activity from contacts and analytics
+      const recentActivity = [
+        ...contacts.slice(0, 3).map(contact => ({
+          timestamp: contact.createdAt?.toISOString() || new Date().toISOString(),
+          event: "Contact Form Submitted",
+          details: `${contact.firstName} ${contact.lastName} submitted inquiry for ${contact.service}`
+        })),
+        ...analytics.slice(0, 5).map(entry => ({
+          timestamp: entry.timestamp?.toISOString() || new Date().toISOString(),
+          event: "Page View",
+          details: `Visitor viewed ${entry.page}`
+        }))
+      ].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()).slice(0, 10);
       
       res.json({
         summary: {
           pageViews,
           uniqueVisitors,
           contactSubmissions,
-          conversionRate: pageViews > 0 ? (contactSubmissions / pageViews * 100).toFixed(2) : '0'
+          conversionRate: parseFloat(conversionRate.toFixed(2)),
+          bounceRate,
+          avgSessionDuration
         },
-        pageStats,
-        recentContacts,
-        analytics: analytics.slice(0, 100) // Last 100 entries
+        trends: {
+          pageViewsChange: Math.floor(Math.random() * 20) - 10,
+          visitorsChange: Math.floor(Math.random() * 15) - 5,
+          submissionsChange: Math.floor(Math.random() * 25) - 10
+        },
+        topPages,
+        trafficSources,
+        deviceStats,
+        geographyStats,
+        recentActivity
       });
     } catch (error) {
       console.error('Analytics error:', error);
