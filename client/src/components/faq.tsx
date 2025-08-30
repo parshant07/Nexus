@@ -1,31 +1,27 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+
+interface ChatFaq {
+  id: string;
+  question: string;
+  answer: string;
+  isActive: boolean;
+  order: number;
+}
 
 export function FAQ() {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
-  const faqs = [
-    {
-      question: "What technologies do you specialize in?",
-      answer: "We specialize in AI/ML technologies, React Native, Flutter, Node.js, Python, cloud platforms (AWS, Azure), and modern web frameworks. Our team stays current with the latest technologies to deliver cutting-edge solutions."
+  const { data: faqs, isLoading } = useQuery<ChatFaq[]>({
+    queryKey: ["chat", "faqs"],
+    queryFn: async () => {
+      const response = await fetch("/api/chat/faqs");
+      if (!response.ok) throw new Error("Failed to fetch FAQs");
+      return response.json();
     },
-    {
-      question: "How long does a typical project take?",
-      answer: "Project timelines vary based on complexity and scope. Simple mobile apps typically take 2-3 months, while complex enterprise solutions may require 6-12 months. We provide detailed timelines during the planning phase."
-    },
-    {
-      question: "Do you provide ongoing support and maintenance?",
-      answer: "Yes, we offer comprehensive support and maintenance packages including bug fixes, security updates, performance optimization, and feature enhancements. Our support team is available 24/7 for critical issues."
-    },
-    {
-      question: "What is your development process?",
-      answer: "We follow an agile development methodology with regular sprints, client feedback sessions, and iterative improvements. Our process includes discovery, planning, design, development, testing, and deployment phases with full transparency throughout."
-    },
-    {
-      question: "How do you ensure project security and IP protection?",
-      answer: "We implement strict security protocols including NDAs, secure development environments, encrypted communications, and compliance with industry standards. Your intellectual property is fully protected throughout the development process."
-    }
-  ];
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  });
 
   const toggleFAQ = (index: number) => {
     setOpenFAQ(openFAQ === index ? null : index);
@@ -44,26 +40,41 @@ export function FAQ() {
         </div>
 
         <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <div key={index} className="neumorphism rounded-xl overflow-hidden">
-              <button
-                className="w-full px-6 py-6 text-left flex justify-between items-center hover:bg-nexus-bg/50 transition-colors"
-                onClick={() => toggleFAQ(index)}
-              >
-                <span className="text-lg font-semibold text-nexus-text">{faq.question}</span>
-                <ChevronDown
-                  className={`w-6 h-6 transition-transform text-nexus-primary icon-3d ${
-                    openFAQ === index ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              {openFAQ === index && (
-                <div className="px-6 pb-6">
-                  <p className="text-nexus-text-light">{faq.answer}</p>
+          {isLoading ? (
+            // Loading skeleton
+            [...Array(5)].map((_, index) => (
+              <div key={index} className="neumorphism rounded-xl overflow-hidden animate-pulse">
+                <div className="px-6 py-6">
+                  <div className="h-6 bg-nexus-surface rounded w-3/4"></div>
                 </div>
-              )}
+              </div>
+            ))
+          ) : faqs && faqs.length > 0 ? (
+            faqs.filter(faq => faq.isActive).map((faq, index) => (
+              <div key={faq.id} className="neumorphism rounded-xl overflow-hidden">
+                <button
+                  className="w-full px-6 py-6 text-left flex justify-between items-center hover:bg-nexus-bg/50 transition-colors"
+                  onClick={() => toggleFAQ(index)}
+                >
+                  <span className="text-lg font-semibold text-nexus-text">{faq.question}</span>
+                  <ChevronDown
+                    className={`w-6 h-6 transition-transform text-nexus-primary icon-3d ${
+                      openFAQ === index ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {openFAQ === index && (
+                  <div className="px-6 pb-6">
+                    <p className="text-nexus-text-light">{faq.answer}</p>
+                  </div>
+                )}
+              </div>
+            ))
+          ) : (
+            <div className="text-center py-8">
+              <p className="text-nexus-text-secondary">No FAQs available at the moment.</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </section>

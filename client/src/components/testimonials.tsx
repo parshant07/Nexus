@@ -1,26 +1,28 @@
 import { Star } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+
+interface Testimonial {
+  id: string;
+  clientName: string;
+  clientTitle: string | null;
+  company: string | null;
+  testimonial: string;
+  rating: number | null;
+  avatarUrl: string | null;
+  isActive: boolean;
+  order: number;
+}
 
 export function Testimonials() {
-  const testimonials = [
-    {
-      name: "Michael Rodriguez",
-      position: "CEO, TechStart Inc.",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60",
-      content: "Nexus App Developers transformed our business with their AI-powered solution. The team's expertise and dedication exceeded our expectations. Our efficiency increased by 40% within the first month."
+  const { data: testimonials, isLoading } = useQuery<Testimonial[]>({
+    queryKey: ["testimonials"],
+    queryFn: async () => {
+      const response = await fetch("/api/testimonials");
+      if (!response.ok) throw new Error("Failed to fetch testimonials");
+      return response.json();
     },
-    {
-      name: "Sarah Chen",
-      position: "Founder, InnovateLab",
-      image: "https://images.unsplash.com/photo-1494790108755-2616b332c14c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60",
-      content: "The mobile app they developed for us is outstanding. The user experience is seamless, and the performance is exceptional. Our user engagement increased by 250%."
-    },
-    {
-      name: "David Thompson",
-      position: "CTO, GlobalTech",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60",
-      content: "Professional, innovative, and reliable. Nexus delivered our cloud migration project on time and under budget. Their technical expertise is unmatched."
-    }
-  ];
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  });
 
   return (
     <section id="testimonials" className="py-20 bg-nexus-bg">
@@ -35,27 +37,54 @@ export function Testimonials() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <div key={index} className="neumorphism p-8 rounded-2xl">
-              <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-nexus-primary fill-current" />
-                ))}
-              </div>
-              <p className="text-nexus-text-light mb-6 italic">"{testimonial.content}"</p>
-              <div className="flex items-center">
-                <img
-                  src={testimonial.image}
-                  alt={testimonial.name}
-                  className="w-12 h-12 rounded-full mr-4 neumorphism"
-                />
-                <div>
-                  <div className="font-semibold text-nexus-text">{testimonial.name}</div>
-                  <div className="text-sm text-nexus-text-light">{testimonial.position}</div>
+          {isLoading ? (
+            // Loading skeleton
+            [...Array(3)].map((_, index) => (
+              <div key={index} className="neumorphism p-8 rounded-2xl animate-pulse">
+                <div className="flex mb-4 space-x-1">
+                  {[...Array(5)].map((_, i) => (
+                    <div key={i} className="w-5 h-5 bg-nexus-surface rounded"></div>
+                  ))}
+                </div>
+                <div className="h-16 bg-nexus-surface rounded mb-6"></div>
+                <div className="flex items-center">
+                  <div className="w-12 h-12 bg-nexus-surface rounded-full mr-4"></div>
+                  <div className="flex-1">
+                    <div className="h-4 bg-nexus-surface rounded mb-2"></div>
+                    <div className="h-3 bg-nexus-surface rounded w-2/3"></div>
+                  </div>
                 </div>
               </div>
+            ))
+          ) : testimonials && testimonials.length > 0 ? (
+            testimonials.filter(testimonial => testimonial.isActive).slice(0, 3).map((testimonial) => (
+              <div key={testimonial.id} className="neumorphism p-8 rounded-2xl">
+                <div className="flex mb-4">
+                  {[...Array(testimonial.rating || 5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-nexus-primary fill-current" />
+                  ))}
+                </div>
+                <p className="text-nexus-text-light mb-6 italic">"{testimonial.testimonial}"</p>
+                <div className="flex items-center">
+                  <img
+                    src={testimonial.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(testimonial.clientName)}&background=0ea5e9&color=fff`}
+                    alt={testimonial.clientName}
+                    className="w-12 h-12 rounded-full mr-4 neumorphism"
+                  />
+                  <div>
+                    <div className="font-semibold text-nexus-text">{testimonial.clientName}</div>
+                    <div className="text-sm text-nexus-text-light">
+                      {testimonial.clientTitle ? `${testimonial.clientTitle}${testimonial.company ? `, ${testimonial.company}` : ''}` : testimonial.company || ''}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="col-span-full text-center py-8">
+              <p className="text-nexus-text-secondary">No testimonials available at the moment.</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </section>

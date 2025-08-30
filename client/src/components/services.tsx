@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+
 // 3D Service Icons Components with Enhanced Highlighting
 const AIIcon = () => (
   <svg viewBox="0 0 64 64" width="40" height="40" className="drop-shadow-lg">
@@ -155,45 +157,35 @@ const TransformationIcon = () => (
   </svg>
 );
 
+const iconComponents = {
+  ai: AIIcon,
+  mobile: MobileIcon,
+  web: WebIcon,
+  cloud: CloudIcon,
+  analytics: AnalyticsIcon,
+  transformation: TransformationIcon,
+};
+
+interface Service {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  features: string[];
+  isActive: boolean;
+  order: number;
+}
+
 export function Services() {
-  const services = [
-    {
-      icon: AIIcon,
-      title: "AI Development",
-      description: "Custom AI solutions including machine learning models, natural language processing, and computer vision applications.",
-      features: ["Machine Learning Models", "Natural Language Processing", "Computer Vision", "Predictive Analytics"]
+  const { data: services, isLoading } = useQuery<Service[]>({
+    queryKey: ["services"],
+    queryFn: async () => {
+      const response = await fetch("/api/services");
+      if (!response.ok) throw new Error("Failed to fetch services");
+      return response.json();
     },
-    {
-      icon: MobileIcon,
-      title: "Mobile App Development",
-      description: "Native and cross-platform mobile applications with seamless user experiences and robust functionality.",
-      features: ["iOS & Android Development", "React Native & Flutter", "UI/UX Design", "App Store Optimization"]
-    },
-    {
-      icon: WebIcon,
-      title: "Web Development",
-      description: "Modern, responsive web applications built with the latest technologies and best practices.",
-      features: ["React & Next.js", "Node.js & Python", "Progressive Web Apps", "E-commerce Solutions"]
-    },
-    {
-      icon: CloudIcon,
-      title: "Cloud Solutions",
-      description: "Scalable cloud infrastructure and deployment solutions for optimal performance and reliability.",
-      features: ["AWS & Azure", "DevOps & CI/CD", "Microservices", "Cloud Migration"]
-    },
-    {
-      icon: AnalyticsIcon,
-      title: "Data Analytics",
-      description: "Transform your data into actionable insights with advanced analytics and visualization tools.",
-      features: ["Business Intelligence", "Data Visualization", "Real-time Analytics", "Custom Dashboards"]
-    },
-    {
-      icon: TransformationIcon,
-      title: "Digital Transformation",
-      description: "Complete digital transformation services to modernize your business processes and technology stack.",
-      features: ["Legacy System Modernization", "Process Automation", "Digital Strategy", "Change Management"]
-    }
-  ];
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  });
 
   return (
     <section id="services" className="py-20 bg-nexus-bg">
@@ -208,23 +200,43 @@ export function Services() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {services.map((service, index) => {
-            const IconComponent = service.icon;
-            return (
-              <div key={index} className="service-card neumorphism p-8 rounded-2xl">
-                <div className="w-16 h-16 icon-container-3d rounded-xl flex items-center justify-center mb-6 icon-3d">
-                  <IconComponent />
+          {isLoading ? (
+            // Loading skeleton
+            [...Array(6)].map((_, index) => (
+              <div key={index} className="service-card neumorphism p-8 rounded-2xl animate-pulse">
+                <div className="w-16 h-16 bg-nexus-surface rounded-xl mb-6"></div>
+                <div className="h-6 bg-nexus-surface rounded mb-4"></div>
+                <div className="h-16 bg-nexus-surface rounded mb-6"></div>
+                <div className="space-y-2">
+                  <div className="h-4 bg-nexus-surface rounded w-3/4"></div>
+                  <div className="h-4 bg-nexus-surface rounded w-1/2"></div>
+                  <div className="h-4 bg-nexus-surface rounded w-2/3"></div>
                 </div>
-                <h3 className="text-xl font-semibold mb-4 text-nexus-text">{service.title}</h3>
-                <p className="text-nexus-text-light mb-6">{service.description}</p>
-                <ul className="text-sm text-nexus-text-light space-y-2">
-                  {service.features.map((feature, featureIndex) => (
-                    <li key={featureIndex}>• {feature}</li>
-                  ))}
-                </ul>
               </div>
-            );
-          })}
+            ))
+          ) : services && services.length > 0 ? (
+            services.filter(service => service.isActive).map((service) => {
+              const IconComponent = iconComponents[service.icon as keyof typeof iconComponents] || AIIcon;
+              return (
+                <div key={service.id} className="service-card neumorphism p-8 rounded-2xl">
+                  <div className="w-16 h-16 icon-container-3d rounded-xl flex items-center justify-center mb-6 icon-3d">
+                    <IconComponent />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-4 text-nexus-text">{service.title}</h3>
+                  <p className="text-nexus-text-light mb-6">{service.description}</p>
+                  <ul className="text-sm text-nexus-text-light space-y-2">
+                    {service.features.map((feature, featureIndex) => (
+                      <li key={featureIndex}>• {feature}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })
+          ) : (
+            <div className="col-span-full text-center py-8">
+              <p className="text-nexus-text-secondary">No services available at the moment.</p>
+            </div>
+          )}
         </div>
         
         <div className="text-center">
