@@ -61,6 +61,8 @@ export function AdminDashboard() {
       return response.json();
     },
     enabled: !!sessionId,
+    refetchOnMount: true,
+    staleTime: 5 * 60 * 1000, // 5 minutes
   });
 
   const { data: activityLogs, isLoading: logsLoading } = useQuery<ActivityLog[]>({
@@ -254,23 +256,40 @@ export function AdminDashboard() {
             <CardContent>
               <div className="space-y-4">
                 {analyticsLoading ? (
-                  <div className="text-nexus-text-secondary">Loading...</div>
-                ) : analytics?.recentContacts.length === 0 ? (
-                  <div className="text-nexus-text-secondary">No recent contacts</div>
+                  <div className="space-y-3">
+                    {[1, 2, 3].map((i) => (
+                      <div key={i} className="flex items-center space-x-3 p-4 bg-nexus-bg rounded-lg animate-pulse">
+                        <div className="w-10 h-10 bg-nexus-surface rounded-full"></div>
+                        <div className="flex-1 space-y-2">
+                          <div className="h-4 bg-nexus-surface rounded w-1/3"></div>
+                          <div className="h-3 bg-nexus-surface rounded w-1/2"></div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : !analytics?.recentContacts || analytics.recentContacts.length === 0 ? (
+                  <div className="text-center py-8">
+                    <MessageSquare className="h-8 w-8 text-nexus-text-secondary mx-auto mb-2" />
+                    <p className="text-nexus-text-secondary">No contacts yet</p>
+                    <p className="text-xs text-nexus-text-secondary mt-1">Contact submissions will appear here</p>
+                  </div>
                 ) : (
-                  analytics?.recentContacts.map((contact) => (
+                  analytics.recentContacts.slice(0, 5).map((contact) => (
                     <div
                       key={contact.id}
-                      className="flex items-start justify-between p-3 bg-nexus-bg rounded-lg"
+                      className="flex items-start space-x-3 p-4 bg-nexus-bg rounded-lg hover:bg-nexus-surface transition-colors border border-nexus-border/30"
                     >
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-2">
+                      <div className="w-10 h-10 bg-gradient-to-br from-nexus-primary/20 to-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                        <Users className="h-5 w-5 text-nexus-primary" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between mb-1">
                           <h4 className="text-sm font-medium text-nexus-text">
                             {contact.firstName} {contact.lastName}
                           </h4>
                           {getStatusBadge(contact.status)}
                         </div>
-                        <div className="mt-1 space-y-1">
+                        <div className="space-y-1">
                           <div className="flex items-center space-x-2 text-xs text-nexus-text-secondary">
                             <Mail className="h-3 w-3" />
                             <span>{contact.email}</span>

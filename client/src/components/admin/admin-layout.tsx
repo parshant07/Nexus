@@ -165,10 +165,10 @@ export function AdminLayout({ children }: AdminLayoutProps) {
             return (
               <Link key={item.href} href={item.href}>
                 <a
-                  className={`flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${
+                  className={`flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group border ${
                     isActive
-                      ? 'bg-gradient-to-r from-nexus-primary to-blue-500 text-white shadow-lg transform scale-105'
-                      : 'text-nexus-text-secondary hover:bg-nexus-bg hover:text-nexus-text hover:scale-102 hover:shadow-md'
+                      ? 'bg-gradient-to-r from-nexus-primary to-blue-500 text-white shadow-lg transform scale-105 border-nexus-primary'
+                      : 'text-nexus-text bg-nexus-bg/50 border-nexus-border/50 hover:bg-nexus-surface hover:text-nexus-text hover:border-nexus-primary/30 hover:shadow-md'
                   }`}
                   data-testid={`nav-${item.label.toLowerCase()}`}
                 >
