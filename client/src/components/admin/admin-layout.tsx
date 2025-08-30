@@ -81,7 +81,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     mutationFn: async () => {
       const sessionId = localStorage.getItem("adminSessionId");
       if (sessionId) {
-        await apiRequest("/api/admin/logout", {
+        await fetch("/api/admin/logout", {
           method: "POST",
           headers: {
             "Authorization": `Bearer ${sessionId}`,
@@ -159,13 +159,13 @@ export function AdminLayout({ children }: AdminLayoutProps) {
           </Button>
         </div>
 
-        <nav className="mt-4 px-3 space-y-2 flex-1 pb-40">
+        <nav className="mt-6 px-4 space-y-3 flex-1 pb-48">
           {sidebarItems.map((item) => {
             const isActive = location === item.href;
             return (
               <Link key={item.href} href={item.href}>
                 <a
-                  className={`flex items-center space-x-4 px-4 py-3.5 rounded-xl text-sm font-medium transition-all duration-200 group border ${
+                  className={`flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group border ${
                     isActive
                       ? 'bg-gradient-to-r from-nexus-primary to-blue-500 text-white shadow-lg border-nexus-primary'
                       : 'text-nexus-text bg-nexus-bg/50 border-nexus-border/50 hover:bg-nexus-surface hover:text-nexus-text hover:border-nexus-primary/30 hover:shadow-md'
@@ -257,8 +257,8 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         </div>
 
         {/* Page content */}
-        <main className="flex-1 p-4 lg:p-6 bg-nexus-bg overflow-auto pb-20">
-          <div className="max-w-7xl mx-auto">
+        <main className="flex-1 p-6 lg:p-8 bg-nexus-bg overflow-auto">
+          <div className="max-w-7xl mx-auto space-y-6">
             {children}
           </div>
         </main>

@@ -120,7 +120,7 @@ export function AdminDashboard() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
+      <div className="space-y-8">
         {/* Header */}
         <div className="bg-gradient-to-r from-nexus-surface to-nexus-bg rounded-2xl p-6 border border-nexus-border shadow-lg">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
@@ -139,7 +139,7 @@ export function AdminDashboard() {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
           <Card className="bg-nexus-surface border-nexus-border shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-102">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
               <CardTitle className="text-sm font-semibold text-nexus-text">
