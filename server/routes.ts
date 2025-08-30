@@ -793,6 +793,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
           details: `Visitor viewed ${entry.page}`
         }))
       ].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()).slice(0, 10);
+
+      // Recent contacts in the format expected by dashboard
+      const recentContacts = contacts.slice(0, 5).map(contact => ({
+        id: contact.id,
+        firstName: contact.firstName,
+        lastName: contact.lastName,
+        email: contact.email,
+        company: contact.company || "",
+        service: contact.service,
+        createdAt: contact.createdAt?.toISOString() || new Date().toISOString(),
+        status: contact.status || "new"
+      }));
       
       res.json({
         summary: {
@@ -808,6 +820,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           visitorsChange: Math.floor(Math.random() * 15) - 5,
           submissionsChange: Math.floor(Math.random() * 25) - 10
         },
+        pageStats,
+        recentContacts,
+        analytics: analytics.slice(0, 100),
         topPages,
         trafficSources,
         deviceStats,
