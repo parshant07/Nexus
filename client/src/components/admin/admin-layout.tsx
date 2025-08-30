@@ -52,6 +52,11 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  // Close sidebar on route change (mobile)
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [location]);
+
   // Check authentication
   const { data: user, isLoading } = useQuery<AdminUser>({
     queryKey: ["admin", "user"],
@@ -125,19 +130,19 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-nexus-bg">
+    <div className="min-h-screen bg-nexus-bg lg:flex">
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+          className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-50 w-64 bg-nexus-surface border-r border-nexus-border shadow-xl transform transition-transform duration-300 ease-in-out ${
+      <div className={`fixed inset-y-0 left-0 z-50 w-60 bg-nexus-surface border-r border-nexus-border shadow-xl transform transition-transform duration-300 ease-in-out ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-      } lg:translate-x-0 lg:static lg:inset-0`}>
+      } lg:translate-x-0 lg:relative lg:flex lg:flex-col`}>
         <div className="flex items-center justify-between h-16 px-4 border-b border-nexus-border bg-gradient-to-r from-nexus-surface to-nexus-bg">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-gradient-to-br from-nexus-primary via-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
@@ -217,7 +222,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       </div>
 
       {/* Main content */}
-      <div className="lg:ml-64 flex-1 flex flex-col min-h-screen">
+      <div className="flex-1 flex flex-col min-h-screen lg:min-h-0">
         {/* Top bar */}
         <div className="h-16 bg-nexus-surface border-b border-nexus-border flex items-center justify-between px-4 lg:px-6 shadow-sm">
           <div className="flex items-center space-x-4">
@@ -257,7 +262,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         </div>
 
         {/* Page content */}
-        <main className="flex-1 p-6 lg:p-8 bg-nexus-bg overflow-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-nexus-bg overflow-auto">
           <div className="max-w-7xl mx-auto space-y-6">
             {children}
           </div>
