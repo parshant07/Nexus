@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -143,24 +143,48 @@ export function AdminContent() {
   });
 
   // Load form data when content is fetched
-  useState(() => {
+  useEffect(() => {
     if (contentSections) {
       const heroContent = getContentBySection("hero");
-      if (heroContent) {
+      if (heroContent && Object.keys(heroContent).length > 0) {
         heroForm.reset(heroContent);
+      } else {
+        heroForm.reset({
+          title: "Next-Gen Software Solutions",
+          subtitle: "Transforming Ideas into Digital Reality with AI-Powered Innovation",
+          backgroundImage: "",
+        });
       }
 
       const aboutContent = getContentBySection("about");
-      if (aboutContent) {
+      if (aboutContent && Object.keys(aboutContent).length > 0) {
         aboutForm.reset(aboutContent);
+      } else {
+        aboutForm.reset({
+          heading: "About Nexus App Developers",
+          paragraph: "We are a cutting-edge software development company specializing in AI-powered solutions, mobile applications, and web development. Our mission is to transform your ideas into digital reality.",
+          image: "",
+        });
       }
 
       const contactInfo = getContentBySection("contact_info");
-      if (contactInfo) {
+      if (contactInfo && Object.keys(contactInfo).length > 0) {
         contactForm.reset(contactInfo);
+      } else {
+        contactForm.reset({
+          email: "contact@nexusappdev.com",
+          phone: "+1 (555) 123-4567",
+          address: "123 Tech Street, San Francisco, CA 94105",
+          socialMedia: {
+            linkedin: "https://linkedin.com/company/nexus-app-developers",
+            twitter: "https://twitter.com/nexusappdev",
+            github: "https://github.com/nexusappdev",
+            facebook: "",
+          },
+        });
       }
     }
-  });
+  }, [contentSections]);
 
   const onSubmitHero = (values: HeroContent) => {
     updateContentMutation.mutate({ section: "hero", content: values });
@@ -189,7 +213,7 @@ export function AdminContent() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold text-nexus-text">Content Management</h1>
-          <p className="text-nexus-text-secondary mt-2">
+          <p className="text-nexus-text mt-2">
             Edit your website content sections. Changes will be reflected immediately on the live site.
           </p>
         </div>
@@ -215,7 +239,7 @@ export function AdminContent() {
             <Card className="bg-nexus-surface border-nexus-border">
               <CardHeader>
                 <CardTitle className="text-nexus-text">Hero Section</CardTitle>
-                <CardDescription className="text-nexus-text-secondary">
+                <CardDescription className="text-nexus-text opacity-80">
                   Edit the main banner content on your homepage
                 </CardDescription>
               </CardHeader>
@@ -296,7 +320,7 @@ export function AdminContent() {
             <Card className="bg-nexus-surface border-nexus-border">
               <CardHeader>
                 <CardTitle className="text-nexus-text">About Section</CardTitle>
-                <CardDescription className="text-nexus-text-secondary">
+                <CardDescription className="text-nexus-text opacity-80">
                   Edit your company's about section content
                 </CardDescription>
               </CardHeader>
@@ -377,7 +401,7 @@ export function AdminContent() {
             <Card className="bg-nexus-surface border-nexus-border">
               <CardHeader>
                 <CardTitle className="text-nexus-text">Contact Information</CardTitle>
-                <CardDescription className="text-nexus-text-secondary">
+                <CardDescription className="text-nexus-text opacity-80">
                   Update your business contact details and social media links
                 </CardDescription>
               </CardHeader>
