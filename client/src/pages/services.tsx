@@ -1,9 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
+import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Check, ArrowRight } from "lucide-react";
+import { Check, ArrowRight, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 
 interface Service {
@@ -184,8 +186,19 @@ export function Services() {
       </Helmet>
 
       <div className="min-h-screen bg-nexus-bg">
+        <Navigation />
+        
+        {/* Back to Home Link */}
+        <section className="pt-32 pb-8">
+          <div className="container mx-auto px-4">
+            <Link href="/" className="inline-flex items-center text-nexus-primary hover:text-nexus-primary-light transition-colors">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Home
+            </Link>
+          </div>
+        </section>
         {/* Hero Section */}
-        <section className="py-20 lg:py-32">
+        <section className="pb-20 lg:pb-32">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-6xl font-bold text-nexus-text mb-6">
@@ -311,6 +324,8 @@ export function Services() {
           </div>
         </section>
       </div>
+      
+      <Footer />
     </>
   );
 }
