@@ -159,23 +159,23 @@ export function AdminLayout({ children }: AdminLayoutProps) {
           </Button>
         </div>
 
-        <nav className="mt-6 px-3 space-y-1">
+        <nav className="mt-4 px-3 space-y-2 flex-1 pb-40">
           {sidebarItems.map((item) => {
             const isActive = location === item.href;
             return (
               <Link key={item.href} href={item.href}>
                 <a
-                  className={`flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group border ${
+                  className={`flex items-center space-x-4 px-4 py-3.5 rounded-xl text-sm font-medium transition-all duration-200 group border ${
                     isActive
-                      ? 'bg-gradient-to-r from-nexus-primary to-blue-500 text-white shadow-lg transform scale-105 border-nexus-primary'
+                      ? 'bg-gradient-to-r from-nexus-primary to-blue-500 text-white shadow-lg border-nexus-primary'
                       : 'text-nexus-text bg-nexus-bg/50 border-nexus-border/50 hover:bg-nexus-surface hover:text-nexus-text hover:border-nexus-primary/30 hover:shadow-md'
                   }`}
                   data-testid={`nav-${item.label.toLowerCase()}`}
                 >
-                  <item.icon className={`h-5 w-5 ${isActive ? 'text-white' : 'text-nexus-text-secondary group-hover:text-nexus-primary'}`} />
-                  <span className="font-medium">{item.label}</span>
+                  <item.icon className={`h-5 w-5 flex-shrink-0 ${isActive ? 'text-white' : 'text-nexus-text group-hover:text-nexus-primary'}`} />
+                  <span className="font-medium flex-1">{item.label}</span>
                   {isActive && (
-                    <div className="ml-auto w-2 h-2 bg-white rounded-full"></div>
+                    <div className="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
                   )}
                 </a>
               </Link>
@@ -184,27 +184,27 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         </nav>
 
         {/* User info and logout */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-nexus-border bg-gradient-to-t from-nexus-bg to-transparent">
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-nexus-border bg-nexus-surface">
           <div className="bg-nexus-bg rounded-xl p-4 shadow-lg border border-nexus-border">
-            <div className="flex items-center space-x-3 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-nexus-primary to-blue-500 rounded-full flex items-center justify-center shadow-md">
+            <div className="flex items-center space-x-3 mb-3">
+              <div className="w-12 h-12 bg-gradient-to-br from-nexus-primary to-blue-500 rounded-full flex items-center justify-center shadow-md">
                 <span className="text-sm font-bold text-white">
                   {user.firstName?.[0] || user.username[0].toUpperCase()}
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-nexus-text truncate">
+                <p className="text-sm font-semibold text-nexus-text">
                   {user.firstName ? `${user.firstName} ${user.lastName}` : user.username}
                 </p>
-                <p className="text-xs text-nexus-text-secondary truncate">
+                <p className="text-xs text-nexus-text font-medium">
                   {user.email || 'admin@nexusappdev.com'}
                 </p>
               </div>
             </div>
             <Button
-              variant="outline"
+              variant="destructive"
               size="sm"
-              className="w-full text-nexus-text border-nexus-border hover:bg-red-50 hover:border-red-200 hover:text-red-600 transition-colors"
+              className="w-full bg-red-500 hover:bg-red-600 text-white border-0 font-medium"
               onClick={handleLogout}
               disabled={logoutMutation.isPending}
               data-testid="button-logout"
@@ -235,7 +235,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
               <h2 className="text-xl font-bold text-nexus-text capitalize">
                 {location.split('/').pop()?.replace('-', ' ') || 'Dashboard'}
               </h2>
-              <p className="text-sm text-nexus-text-secondary hidden sm:block">
+              <p className="text-sm text-nexus-text hidden sm:block">
                 Manage your website content and settings
               </p>
             </div>
@@ -257,7 +257,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         </div>
 
         {/* Page content */}
-        <main className="flex-1 p-4 lg:p-6 bg-nexus-bg overflow-auto">
+        <main className="flex-1 p-4 lg:p-6 bg-nexus-bg overflow-auto pb-20">
           <div className="max-w-7xl mx-auto">
             {children}
           </div>
