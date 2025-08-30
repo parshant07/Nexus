@@ -39,10 +39,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Admin login
   app.post("/api/admin/login", async (req, res) => {
     try {
+      console.log("Login attempt:", req.body);
       const { username, password } = loginUserSchema.parse(req.body);
+      console.log("Parsed credentials:", { username, password: "***" });
+      
       const user = await storage.getUserByUsername(username);
+      console.log("User found:", user ? { id: user.id, username: user.username } : "No user found");
       
       if (!user || user.password !== password) {
+        console.log("Authentication failed:", !user ? "user not found" : "password mismatch");
         return res.status(401).json({ success: false, message: 'Invalid credentials' });
       }
       
@@ -53,6 +58,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sessionId = generateSessionId();
       const expires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
       sessions.set(sessionId, { userId: user.id, expires });
+      console.log("Session created:", sessionId);
       
       // Log activity
       await storage.createActivityLog({
@@ -68,6 +74,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       if (error instanceof ZodError) {
+        console.error("Validation error:", error.errors);
         res.status(400).json({ success: false, message: "Validation failed", errors: error.errors });
       } else {
         console.error("Login error:", error);
@@ -159,7 +166,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         page: '/contact',
         userAgent: req.headers['user-agent'] || '',
         ipAddress: req.ip || '',
-        sessionId: req.sessionID || ''
+        sessionId: generateSessionId()
       });
       
       console.log("New contact submission:", contact);
@@ -697,7 +704,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         page: page || '/',
         userAgent: req.headers['user-agent'] || '',
         ipAddress: req.ip || '',
-        sessionId: req.sessionID || ''
+        sessionId: generateSessionId()
       });
       res.json({ success: true });
     } catch (error) {

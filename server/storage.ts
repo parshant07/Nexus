@@ -106,6 +106,7 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
     };
     this.users.set(adminId, admin);
+    console.log("✅ Default admin user created:", { username: admin.username, id: adminId });
   }
 
   private async initializeDefaultContent() {
@@ -189,8 +190,14 @@ export class MemStorage implements IStorage {
   async createContact(insertContact: InsertContact): Promise<Contact> {
     const id = randomUUID();
     const contact: Contact = { 
-      ...insertContact, 
-      id, 
+      id,
+      firstName: insertContact.firstName,
+      lastName: insertContact.lastName,
+      email: insertContact.email,
+      message: insertContact.message,
+      service: insertContact.service,
+      company: insertContact.company ?? null,
+      budget: insertContact.budget ?? null,
       status: "new",
       createdAt: new Date() 
     };
