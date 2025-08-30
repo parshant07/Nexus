@@ -13,7 +13,8 @@ import {
   BarChart3,
   Bot,
   Briefcase,
-  Star
+  Star,
+  Eye
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
