@@ -1,0 +1,74 @@
+1. Create an admin panel for the website. 
+	•	The admin panel should be accessible at: /admin of current URL.
+	•	Any changes made via the admin panel (e.g., updating text, images, sections) should immediately reflect on the main site.
+	•	Ensure admin panel uses the same theme/colors/fonts as the front-end website for consistency.
+
+
+2. Authentication & Security
+	•	Implement login system for admin access.
+	•	Credentials (hardcoded for now):
+	•	Username: parshant
+	•	Password: Parshant@7876
+	•	Add profile management (admin can update profile details, change password).
+	•	Implement session management (auto logout after inactivity).
+
+
+3. Content Management System (CMS)
+
+Each section of the website should be editable from the admin panel. For example:
+	•	Hero Section → Title, Subtitle, Background Image.
+	•	About Section → Heading, Paragraph, Image.
+	•	Services Section → Add/Edit/Delete services (title, description, icon/image).
+	•	Portfolio/Projects Section → Upload images, add project descriptions.
+	•	Testimonials Section → Add/Edit/Delete testimonials.
+	•	Contact Info Section → Update email, phone, address, social media links.
+
+NOTE:- All these fields should be editable via forms in the admin panel and saved in a database (MongoDB / MySQL / PostgreSQL).
+
+
+
+4. Contact Us Form
+	•	Front-end should have a functional contact form.
+	•	Data from form should be saved in the database and viewable in the admin panel.
+	•	Option to reply directly from admin panel (email integration via Nodemailer or similar).
+	•	Contact form should also send an email notification to admin when someone submits.
+
+
+5. Chatbot Integration
+	•	Add chatbot widget to the site (bottom-right corner).
+	•	Admin should be able to:
+	•	Set predefined Q&A (FAQs).
+	•	View chat history in admin panel.
+	•	Optionally integrate with AI API (like OpenAI or Dialogflow).
+
+
+6. Analytics Dashboard
+	•	On /admin/dashboard, show key statistics with graphs & charts:
+	•	Website visits (integrate with Google Analytics or custom tracker).
+	•	Number of contact form submissions.
+	•	Most viewed pages/sections.
+	•	User engagement stats (time spent, clicks, etc.).
+	•	Use charting libraries like Chart.js or Recharts.
+
+
+
+7. UI/UX for Admin Panel
+	•	Sidebar navigation (Dashboard, Content, Contacts, Chatbot, Profile, Settings).
+	•	Use the same theme as the front-end site for branding consistency.
+	•	Responsive layout (works on desktop + mobile).
+	•	Professional design with cards, charts, and tables.
+
+
+
+8. Technology Stack (Recommendation)
+	•	Backend: Node.js (Express) or Django/Flask (Python).
+	•	Database: MongoDB or MySQL.
+	•	Frontend Admin Panel: React.js (with Tailwind or Bootstrap for styling).
+	•	Deployment: Host backend + frontend on the same domain (e.g., via Replit, Vercel, Netlify, or a VPS).
+
+
+
+9. Additional Features
+	•	File manager (upload/manage images for site).
+	•	Activity log (track what admin changes).
+	•	Settings page for general website config.

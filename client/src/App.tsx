@@ -12,15 +12,30 @@ import Services from "@/pages/services";
 import Portfolio from "@/pages/portfolio";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
+import { AdminLogin } from "@/pages/admin/login";
+import { AdminDashboard } from "@/pages/admin/dashboard";
+import { AdminContent } from "@/pages/admin/content";
+import { AdminContacts } from "@/pages/admin/contacts";
+import { AdminChatbot } from "@/pages/admin/chatbot";
 
 function Router() {
   return (
     <Switch>
+      {/* Public routes */}
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
       <Route path="/services" component={Services} />
       <Route path="/portfolio" component={Portfolio} />
       <Route path="/contact" component={Contact} />
+      
+      {/* Admin routes */}
+      <Route path="/admin/login" component={AdminLogin} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/content" component={AdminContent} />
+      <Route path="/admin/contacts" component={AdminContacts} />
+      <Route path="/admin/chatbot" component={AdminChatbot} />
+      
+      {/* 404 fallback */}
       <Route component={NotFound} />
     </Switch>
   );
