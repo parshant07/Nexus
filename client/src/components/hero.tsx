@@ -1,6 +1,28 @@
 import { Logo } from "./logo";
+import { useQuery } from "@tanstack/react-query";
+
+interface HeroContent {
+  title: string;
+  subtitle: string;
+  backgroundImage?: string;
+}
+
+interface SiteContent {
+  id: string;
+  section: string;
+  content: HeroContent;
+}
 
 export function Hero() {
+  const { data: heroContent, isLoading } = useQuery<SiteContent>({
+    queryKey: ["content", "hero"],
+    queryFn: async () => {
+      const response = await fetch("/api/content/hero");
+      if (!response.ok) throw new Error("Failed to fetch hero content");
+      return response.json();
+    },
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  });
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
       {/* Background Elements */}
@@ -10,15 +32,21 @@ export function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <div className="animate-fade-in">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-nexus-text">
-            Engineering Global
-            <span className="gradient-text"> Digital Disruption</span>
-            <br />
-            with AI-Native Solutions
-          </h1>
-          <p className="text-lg md:text-xl text-nexus-text-light mb-8 max-w-3xl mx-auto leading-relaxed">
-            We are a cutting-edge software development company specializing in AI-driven solutions, mobile applications, and digital transformation. Our mission is to craft intelligent digital experiences that drive business growth.
-          </p>
+          {isLoading ? (
+            <>
+              <div className="h-20 bg-nexus-surface rounded mb-6 animate-pulse"></div>
+              <div className="h-16 bg-nexus-surface rounded mb-8 max-w-3xl mx-auto animate-pulse"></div>
+            </>
+          ) : (
+            <>
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-nexus-text">
+                {heroContent?.content.title || "Engineering Global Digital Disruption with AI-Native Solutions"}
+              </h1>
+              <p className="text-lg md:text-xl text-nexus-text-light mb-8 max-w-3xl mx-auto leading-relaxed">
+                {heroContent?.content.subtitle || "We are a cutting-edge software development company specializing in AI-driven solutions, mobile applications, and digital transformation. Our mission is to craft intelligent digital experiences that drive business growth."}
+              </p>
+            </>
+          )}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}

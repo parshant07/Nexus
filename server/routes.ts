@@ -232,7 +232,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // ========== SITE CONTENT MANAGEMENT ROUTES ==========
   
-  // Get all site content
+  // Get all site content (public endpoint)
+  app.get("/api/content", async (req, res) => {
+    try {
+      const content = await storage.getAllSiteContent();
+      res.json(content);
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'Failed to fetch content' });
+    }
+  });
+
+  // Get specific site content section (public endpoint)
+  app.get("/api/content/:section", async (req, res) => {
+    try {
+      const { section } = req.params;
+      const content = await storage.getSiteContent(section);
+      if (!content) {
+        return res.status(404).json({ success: false, message: 'Content section not found' });
+      }
+      res.json(content);
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'Failed to fetch content' });
+    }
+  });
+  
+  // Get all site content (admin)
   app.get("/api/admin/content", requireAuth, async (req, res) => {
     try {
       const content = await storage.getAllSiteContent();
