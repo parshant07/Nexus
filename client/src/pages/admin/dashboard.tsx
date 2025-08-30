@@ -139,94 +139,94 @@ export function AdminDashboard() {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6">
-          <Card className="bg-nexus-surface border-nexus-border hover:shadow-lg transition-all duration-200 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-              <CardTitle className="text-sm font-medium text-nexus-text-secondary">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          <Card className="bg-nexus-surface border-nexus-border shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-102">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+              <CardTitle className="text-sm font-semibold text-nexus-text">
                 Page Views
               </CardTitle>
-              <div className="p-2 bg-blue-50 rounded-lg">
-                <Eye className="h-5 w-5 text-blue-600" />
+              <div className="p-3 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl">
+                <Eye className="h-6 w-6 text-blue-600" />
               </div>
             </CardHeader>
             <CardContent className="pt-0">
-              <div className="text-3xl font-bold text-nexus-text mb-1">
+              <div className="text-4xl font-bold text-nexus-text mb-2">
                 {analyticsLoading ? (
-                  <div className="animate-pulse bg-nexus-bg h-8 w-16 rounded"></div>
+                  <div className="animate-pulse bg-nexus-bg h-10 w-20 rounded"></div>
                 ) : (
                   analytics?.summary.pageViews.toLocaleString() || "0"
                 )}
               </div>
-              <p className="text-sm text-nexus-text-secondary">
+              <p className="text-sm font-medium text-nexus-text opacity-80">
                 Total website visits
               </p>
             </CardContent>
           </Card>
 
-          <Card className="bg-nexus-surface border-nexus-border hover:shadow-lg transition-all duration-200 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-              <CardTitle className="text-sm font-medium text-nexus-text-secondary">
+          <Card className="bg-nexus-surface border-nexus-border shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-102">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+              <CardTitle className="text-sm font-semibold text-nexus-text">
                 Unique Visitors
               </CardTitle>
-              <div className="p-2 bg-green-50 rounded-lg">
-                <Users className="h-5 w-5 text-green-600" />
+              <div className="p-3 bg-gradient-to-br from-green-50 to-green-100 rounded-xl">
+                <Users className="h-6 w-6 text-green-600" />
               </div>
             </CardHeader>
             <CardContent className="pt-0">
-              <div className="text-3xl font-bold text-nexus-text mb-1">
+              <div className="text-4xl font-bold text-nexus-text mb-2">
                 {analyticsLoading ? (
-                  <div className="animate-pulse bg-nexus-bg h-8 w-16 rounded"></div>
+                  <div className="animate-pulse bg-nexus-bg h-10 w-20 rounded"></div>
                 ) : (
                   analytics?.summary.uniqueVisitors.toLocaleString() || "0"
                 )}
               </div>
-              <p className="text-sm text-nexus-text-secondary">
+              <p className="text-sm font-medium text-nexus-text opacity-80">
                 Individual website visitors
               </p>
             </CardContent>
           </Card>
 
-          <Card className="bg-nexus-surface border-nexus-border hover:shadow-lg transition-all duration-200 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-              <CardTitle className="text-sm font-medium text-nexus-text-secondary">
+          <Card className="bg-nexus-surface border-nexus-border shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-102">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+              <CardTitle className="text-sm font-semibold text-nexus-text">
                 Contact Submissions
               </CardTitle>
-              <div className="p-2 bg-purple-50 rounded-lg">
-                <MessageSquare className="h-5 w-5 text-purple-600" />
+              <div className="p-3 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl">
+                <MessageSquare className="h-6 w-6 text-purple-600" />
               </div>
             </CardHeader>
             <CardContent className="pt-0">
-              <div className="text-3xl font-bold text-nexus-text mb-1">
+              <div className="text-4xl font-bold text-nexus-text mb-2">
                 {analyticsLoading ? (
-                  <div className="animate-pulse bg-nexus-bg h-8 w-16 rounded"></div>
+                  <div className="animate-pulse bg-nexus-bg h-10 w-20 rounded"></div>
                 ) : (
                   analytics?.summary.contactSubmissions.toLocaleString() || "0"
                 )}
               </div>
-              <p className="text-xs text-nexus-text-secondary">
+              <p className="text-sm font-medium text-nexus-text opacity-80">
                 Lead generation forms
               </p>
             </CardContent>
           </Card>
 
-          <Card className="bg-nexus-surface border-nexus-border hover:shadow-lg transition-all duration-200 hover:scale-105">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-              <CardTitle className="text-sm font-medium text-nexus-text-secondary">
+          <Card className="bg-nexus-surface border-nexus-border shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-102">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+              <CardTitle className="text-sm font-semibold text-nexus-text">
                 Conversion Rate
               </CardTitle>
-              <div className="p-2 bg-orange-50 rounded-lg">
-                <TrendingUp className="h-5 w-5 text-orange-600" />
+              <div className="p-3 bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl">
+                <TrendingUp className="h-6 w-6 text-orange-600" />
               </div>
             </CardHeader>
             <CardContent className="pt-0">
-              <div className="text-3xl font-bold text-nexus-text mb-1">
+              <div className="text-4xl font-bold text-nexus-text mb-2">
                 {analyticsLoading ? (
-                  <div className="animate-pulse bg-nexus-bg h-8 w-16 rounded"></div>
+                  <div className="animate-pulse bg-nexus-bg h-10 w-20 rounded"></div>
                 ) : (
                   `${analytics?.summary.conversionRate || "0"}%`
                 )}
               </div>
-              <p className="text-sm text-nexus-text-secondary">
+              <p className="text-sm font-medium text-nexus-text opacity-80">
                 Visitors to leads ratio
               </p>
             </CardContent>
@@ -244,7 +244,7 @@ export function AdminDashboard() {
                     <MessageSquare className="h-5 w-5 text-nexus-primary" />
                     <span>Recent Contact Submissions</span>
                   </CardTitle>
-                  <CardDescription className="text-nexus-text-secondary mt-1">
+                  <CardDescription className="text-nexus-text font-medium mt-1">
                     Latest leads from your contact form
                   </CardDescription>
                 </div>
@@ -324,7 +324,7 @@ export function AdminDashboard() {
                     <Calendar className="h-5 w-5 text-nexus-primary" />
                     <span>Recent Activity</span>
                   </CardTitle>
-                  <CardDescription className="text-nexus-text-secondary mt-1">
+                  <CardDescription className="text-nexus-text font-medium mt-1">
                     Your latest actions in the admin panel
                   </CardDescription>
                 </div>
