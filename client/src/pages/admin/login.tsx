@@ -38,11 +38,20 @@ export function AdminLogin() {
 
   const loginMutation = useMutation({
     mutationFn: async (data: LoginUser): Promise<LoginResponse> => {
-      const response = await apiRequest("/api/admin/login", {
+      const response = await fetch("/api/admin/login", {
         method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify(data),
       });
-      return response;
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || "Login failed");
+      }
+      
+      return response.json();
     },
     onSuccess: (data) => {
       localStorage.setItem("adminSessionId", data.sessionId);
